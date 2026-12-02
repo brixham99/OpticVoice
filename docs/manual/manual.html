@@ -18,7 +18,7 @@
   @bottom-center { content: counter(page); font: 600 7.5pt "Manual Sans", sans-serif; color: var(--red); }
 }
 @page front { margin: 0; background: #000; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
-@page title { margin: 0; background: #000; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+@page title { margin: 0; background: #fff; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
 @page plain { @top-left { content: none; } @top-right { content: none; } }
 html { font: 8.6pt/1.45 "Manual Sans", "Liberation Sans", sans-serif; color: var(--ink); }
 body { margin: 0; }
@@ -52,15 +52,14 @@ figcaption { font-style: italic; font-size: 7.5pt; color: #555; margin-top: 1.4m
    so it is fitted to the height and the black page shows as a hairline either side) */
 .front { page: front; width: 100vw; height: 100vh; overflow: hidden; display: flex; justify-content: center; background: #000; }
 .front img { height: 100vh; width: auto; display: block; }
-/* title page */
-.title { page: title; break-before: page; height: 210mm; width: 148mm; position: relative; text-align: center; overflow: hidden; background: #000; color: #fff; }
-.title .logo { position: absolute; top: 20mm; left: 0; right: 0; } .title .logo img { width: 70mm; }
-.title .t1 { position: absolute; top: 64mm; left: 0; right: 0; font: 600 30pt "Manual Sans", sans-serif; letter-spacing: -.01em; }
-.title .t2 { position: absolute; top: 79mm; left: 0; right: 0; font: 400 13pt "Manual Sans", sans-serif; color: var(--orange); }
-.title .wave { position: absolute; top: 89mm; left: 24mm; right: 24mm; height: 1.4pt; background: linear-gradient(90deg, transparent, var(--red) 20%, var(--orange) 50%, var(--red) 80%, transparent); }
-.title .shot { position: absolute; top: 96mm; left: 0; right: 0; } .title .shot img { width: 84mm; border: 1pt solid var(--red); image-rendering: pixelated; }
-.title .t3 { position: absolute; bottom: 24mm; left: 0; right: 0; font: 500 10pt "Manual Sans", sans-serif; }
-.title .t4 { position: absolute; bottom: 15mm; left: 0; right: 0; font: 7.5pt "Manual Sans", sans-serif; color: #bbb; }
+/* title page: white, matching the OpticOS manual's page 2 */
+.title { page: title; break-before: page; height: 210mm; width: 148mm; position: relative; text-align: center; overflow: hidden; background: #fff; color: #111; }
+.title .logo { position: absolute; top: 22mm; left: 0; right: 0; } .title .logo img { width: 92mm; }
+.title .t1 { position: absolute; top: 76mm; left: 0; right: 0; font: 600 28pt "Manual Sans", sans-serif; letter-spacing: -.01em; }
+.title .t2 { position: absolute; top: 90mm; left: 0; right: 0; font: 400 13pt "Manual Sans", sans-serif; }
+.title .shot { position: absolute; top: 104mm; left: 0; right: 0; } .title .shot img { width: 92mm; border: 1.5pt solid #111; image-rendering: pixelated; }
+.title .t3 { position: absolute; bottom: 22mm; left: 0; right: 0; font: 500 10pt "Manual Sans", sans-serif; }
+.title .t4 { position: absolute; bottom: 15mm; left: 0; right: 0; font: 7.5pt "Manual Sans", sans-serif; color: #444; }
 .toc { page: plain; break-before: page; }
 .toc h1 { break-before: avoid; }
 .toc ol { list-style: none; padding: 0; margin: 6mm 4mm; font-size: 9.8pt; }
@@ -73,10 +72,9 @@ figcaption { font-style: italic; font-size: 7.5pt; color: #555; margin-top: 1.4m
 </style></head><body>
 <section class="front"><img src="cover.jpg" alt="OpticVoice: OpticBASIC or ZX BASIC, 48k or 128k Sinclair ZX Spectrum. Optica Technology Design."></section>
 <section class="title">
-  <div class="logo"><img src="img/optica_logo_dark.png" alt="Optica Technology Design"></div>
+  <div class="logo"><img src="img/optica_logo.png" alt="Optica Technology Design"></div>
   <div class="t1">OpticVoice</div>
   <div class="t2">User Manual</div>
-  <div class="wave"></div>
   <div class="shot"><img src="../../shots/spell128_right.png" alt="Spelling Bee on a 128K Spectrum"></div>
   <div class="t3">Speech for the 48K and 128K ZX Spectrum</div>
   <div class="t4">Manual edition 1, December 2026 &nbsp;&bull;&nbsp; &copy; 2026 Optica Technology Design &nbsp;&bull;&nbsp; Made in England</div>
