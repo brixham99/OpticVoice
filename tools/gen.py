@@ -43,14 +43,24 @@ def db(label, data):
     for i in range(0, len(data), 16): out.append('        db ' + ','.join(str(x) for x in data[i:i + 16]))
     return out
 
-def blob_of(fr, nbytes):
+def blob_of(fr, nbytes, noise_hdr=False):
     blob = []
-    for rep, bits, voiced in fr:
+    sil_max = 63 if noise_hdr else 127
+    for item in fr:
+        rep, bits, voiced = item[0], item[1], item[2]
+        nz = item[3] if (noise_hdr and len(item) > 3) else None
         if bits is None:
-            while rep: k = min(rep, 127); blob.append(0x80 | k); rep -= k
+            while rep:
+                k = min(rep, sil_max); blob.append(0x80 | k); rep -= k
         else:
             assert 1 <= rep <= 63
-            blob.append(rep | (0x40 if voiced else 0)); blob += list(np.packbits(bits) if nbytes == synth.NBYTE else bits)
+            if nz is not None:
+                blob.append(0xC0 | rep)
+                blob.append((0x80 if voiced else 0) | (nz & 0x1F))
+                blob += list(np.packbits(bits) if nbytes == synth.NBYTE else bits)
+            else:
+                blob.append(rep | (0x40 if voiced else 0))
+                blob += list(np.packbits(bits) if nbytes == synth.NBYTE else bits)
     return blob + [0]
 def banks_for(F, nbytes, banks, device):
     """pack the allophones into 16K banks: [(bank, image)], directory [(bank, address)] x 64"""
@@ -156,6 +166,42 @@ def _unused():
     return F, len(rules), len(blob)
 
 ENGINE_AY_BANKS = [6, 1, 3]
+
+def pack_ay_with_bank4(F, gap_org, gap_limit):
+    """Pack Q1 AY allophones into banks 6, 1, 3, then the unused gap in bank 4."""
+    left = list(ENGINE_AY_BANKS)
+    out, dirs, cur = [], [None] * 64, None
+    extra4 = bytearray()
+    def start_bank(b):
+        img = bytearray(b'SPKD' + bytes([3, 1, b, 0]) + bytes(128))
+        rec = [b, img]
+        out.append(rec)
+        return rec
+    for i, name in enumerate(front.NAMES):
+        blob = blob_of(F[name], synth.PERIOD_AY, noise_hdr=True)
+        if cur is not None and len(cur[1]) + len(blob) <= 16384:
+            addr = 0xC000 + len(cur[1])
+            cur[1].extend(blob)
+        elif left:
+            cur = start_bank(left.pop(0))
+            if len(cur[1]) + len(blob) > 16384:
+                raise SystemExit('allophone %s does not fit a fresh bank' % name)
+            addr = 0xC000 + len(cur[1])
+            cur[1].extend(blob)
+        else:
+            if gap_org + len(extra4) + len(blob) > gap_limit:
+                raise SystemExit('allophone %s overflows the bank 4 gap (%d + %d > $%04X)' % (
+                    name, gap_org + len(extra4), len(blob), gap_limit))
+            addr = gap_org + len(extra4)
+            extra4.extend(blob)
+            dirs[i] = (4, addr)
+            continue
+        dirs[i] = (cur[0], addr)
+        cur[1][7] += 1
+        cur[1][8 + 2 * i] = addr & 255
+        cur[1][9 + 2 * i] = addr >> 8
+    return out, dirs, bytes(extra4)
+
 ENGINE_AYTAB = 0xFC00
 
 def generate_engine():
@@ -208,6 +254,8 @@ def generate_engine():
         'BANKM   equ WS+9\n'
         'dpage   equ WS+12\n'
         'dptr    equ WS+13\n'
+        'nstate  equ WS+15\n'
+        'nctl    equ WS+126\n'
         'textbuf equ WS+256\n'
         'wbuf0   equ textbuf+256\n'
         'wbuf    equ wbuf0+4\n'
@@ -239,10 +287,11 @@ def generate_engine():
     if off > 192 - 64:
         raise SystemExit('WVARS overflow: %d' % off)
     src = prelude + '\n'.join(out)
-    ab, da = banks_for(synth.build_frames_ay(), synth.PERIOD_AY, list(ENGINE_AY_BANKS), 1)
+    F_ay = synth.build_frames_ay()
+    dummy = [(6, 0xC088)] * 64
     tail = (['gindex:'] + gidx + db('lflags', flags) + db('ctab', front.CTAB) +
             db('vtab', front.VTAB) + db('rules', list(rules)) +
-            ['dira:'] + ['        db %d\n        dw %d' % d for d in da] +
+            ['dira:'] + ['        db %d\n        dw %d' % d for d in dummy] +
             ['        org %d' % ENGINE_AYTAB, 'aytab:'] +
             sum((db(None, list(synth.AY_TRI[:, k])) for k in range(3)), []) +
             ['        org $FFF0', '        db "SK", 37, 1, 1, 1'])
@@ -267,14 +316,29 @@ def generate_engine():
     if img[0x3FF0:0x3FF2] != b'SK':
         img[0x3FF0:0x3FF6] = b'SK' + bytes([37, 1, 1, 1])
     img = bytes(img)
+    img = bytearray(img)
+    gap = sy['dira'] + 192
+    if gap & 1:
+        gap += 1
+    data_banks, da, extra4 = pack_ay_with_bank4(F_ay, gap, ENGINE_AYTAB)
+    if extra4:
+        if gap + len(extra4) > ENGINE_AYTAB:
+            raise SystemExit('bank 4 allophones overlap aytab')
+        img[gap - 0xC000:gap - 0xC000 + len(extra4)] = extra4
+    off = sy['dira'] - 0xC000
+    for i, (bn, addr) in enumerate(da):
+        img[off + i * 3] = bn
+        img[off + i * 3 + 1] = addr & 255
+        img[off + i * 3 + 2] = addr >> 8
+    img = bytes(img)
     open(os.path.join(ROOT, 'build', 'bank4.bin'), 'wb').write(img)
     banks = [(4, img)]
-    for b, bim in ab:
+    for b, bim in data_banks:
         open(os.path.join(ROOT, 'build', 'bank%d.bin' % b), 'wb').write(bytes(bim))
         banks.append((b, bytes(bim)))
-    print('engine: bank 4 image 16384 bytes (aytab $%04X, codeend $%04X); AY banks %s' % (
-        sy.get('aytab', 0), sy.get('codeend', 0),
-        ', '.join('%d:%d' % (b, len(im)) for b, im in ab)))
+    print('engine: bank 4 image 16384 bytes (aytab $%04X, gap $%04X + %d allophone bytes); AY banks %s' % (
+        sy.get('aytab', 0), gap, len(extra4),
+        ', '.join('%d:%d' % (b, len(im)) for b, im in data_banks)))
     return banks
 
 

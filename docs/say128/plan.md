@@ -96,7 +96,7 @@ OpticOS release notes and the README 128K section **link** to the matching Optic
 
 1. Agree the interface with OpticOS (headers, entry points, detection). Freeze a version number.
 2. Move the current 128K engine onto tape as-is (bank 4 = engine; existing AY banks) and prove it against the OpticOS stub. Keep 48K as it is.
-3. Q1: rebuild the AY table and allophones; add noise for fricatives; retake audio and README grabs.
+3. Q1 (done on this branch): rebuilt `aytab`, re-synthesised the AY allophones, AY noise on fricatives, spare space in banks 3 and 4 used for tighter hops and longer transitions. Rate and period length unchanged (13.5 kHz, 128 samples, 259 T). `say128.tap` is 65,436 bytes (about 5 minutes 2 seconds at 217 bytes/s; about 7.4 seconds with Fuse `--traps --fastload` to the title). Next: `SOUND` / `NOISE` / `ENVELOPE` plus streams.
 4. Manual, branding, README cleanup.
 5. UK spelling program (48K and 128K), with Fuse tests and a manual chapter.
 6. An OpticVoice release, **when Nathan asks**, and a link from the next OpticOS notes.
@@ -106,10 +106,10 @@ Fuse tests for the engines follow the OpticOS plan §7, plus: 48K load, speak, `
 ## 7. Agreed (2 December 2026)
 
 - Branding: `Optica Technology Design · © 2026 - Made in England` throughout. No Anderson Family line. No cassette inlay or sleeve.
-- Drop 128K beeper speech. **Q1** as planned (next build step, after the present-quality engine is on tape).
+- Drop 128K beeper speech. **Q1** as planned (done on this branch; see §6).
 - 48K SAY is **`USR`**. The spelling program is on the **same tape** as the speech.
 - No new repositories; no release until Nathan asks.
 - OpticOS will put `SOUND` / `NOISE` / `ENVELOPE` and streams in the same release as the stub; `PLAY` later. Wording: `Speech not loaded`.
 
-Build step 1 on this branch: a working `say128` tape with the **current** quality engine in bank 4 and AY data in 6, 1 and 3. Q1 re-synthesis follows.
+Build step 1 put the then-current engine on the `say128` tape. Build step 2 (Q1) is done: new `aytab`, re-synthesised allophones, AY noise on fricatives, overflow packed into the bank 4 gap, banks 6/1/3 nearly filled (bank 6: 15,811; bank 1: 16,068; bank 3: 15,957; bank 4 gap: 8,660 allophone bytes). The 48K beeper path is unchanged. Next on this branch: `SOUND` / `NOISE` / `ENVELOPE` plus streams, in the same release as the stub; `PLAY` later.
 

@@ -119,15 +119,18 @@ def ramp(n, a=.004, r=.004):
 EDGE = 0.5                      # how far vowel edges move towards neutral
 def tgt(name): return V[name] if name else None
 
-def synth(name):
+def synth(name, q1=False):
     """float signal for one allophone, length a whole number of periods for voiced parts.
-    Returns a list of (kind, samples) parts: kind 'v' voiced (pitch-scalable), 'u' unvoiced, 's' silence"""
+    Returns a list of (kind, samples) parts: kind 'v' voiced (pitch-scalable), 'u' unvoiced, 's' silence.
+    q1: smoother vowel edges and slightly longer stop transitions (AY re-synthesis only)."""
     rng = np.random.default_rng(1000 + NAMES.index(name)); p = A[name]; k = p['k']
+    edge = 0.7 if q1 else EDGE
+    edge_ms = 40 if q1 else 30
     if k == 'p': return [('s', np.zeros(periods(p['dur']) * PERIOD))]
     if k == 'v':
         n = periods(p['dur']) * PERIOD; tr = track(V[p['a']], V[p['b']], n, p['glide'])
-        if p.get('edge') and EDGE:                  # blended joins: glide in from / out towards neutral
-            e = min(ms(30), n // 3); w = np.zeros(n); w[:e] = np.linspace(EDGE, 0, e) ** 2 / EDGE; w[-e:] = np.linspace(0, EDGE, e) ** 2 / EDGE
+        if p.get('edge') and edge:                  # blended joins: glide in from / out towards neutral
+            e = min(ms(edge_ms), n // 3); w = np.zeros(n); w[:e] = np.linspace(edge, 0, e) ** 2 / edge; w[-e:] = np.linspace(0, edge, e) ** 2 / edge
             tr = tr + (np.array(V['SCH'], float) - tr) * w[:, None]
         return [('v', voiced(n, tr) * p['amp'] * ramp(n, .003, .006))]
     if k == 'n':
@@ -162,9 +165,10 @@ def synth(name):
             u = np.concatenate([burst, asp])
         else: u = burst
         nu = -(-len(u) // PERIOD) * PERIOD; u = np.append(u, np.zeros(nu - len(u)))
-        if p['voiced'] and p['trans']:
+        trans = p['trans'] + 18 if (q1 and p['trans']) else p['trans']
+        if p['voiced'] and trans:
             u[b:] = 0; parts.append(('u', u[:PERIOD * max(1, -(-b // PERIOD))]))
-            tn = periods(p['trans']) * PERIOD; parts.append(('v', voiced(tn, track(loc, end, tn)) * .7 * ramp(tn, .002, .004)))
+            tn = periods(trans) * PERIOD; parts.append(('v', voiced(tn, track(loc, end, tn)) * .7 * ramp(tn, .002, .004)))
         else: parts.append(('u', u))
         return parts
     if k == 'a':
@@ -247,6 +251,28 @@ def hop_for(name, kind):
     if kind == 'u': return 2 if p['k'] in ('f', 'h') else 1
     if p['k'] == 'v' and p['a'] == p['b']: return 3
     return 2
+def hop_for_ay(name, kind):
+    """Q1: unique periods for consonants; hop 2 on vowels (was 3 on monophthongs)."""
+    p = A[name]
+    if kind == 'u' or p['k'] in ('f', 'h', 'a', 's'):
+        return 1
+    return 2
+# AY noise period (register 6, 0-31) for fricatives, /h/, affricates and stop bursts
+NOISE_P = {
+    'SS': 5, 'ZZ': 5, 'FF': 6, 'VV': 6, 'TH': 7, 'DH1': 7, 'DH2': 7,
+    'SH': 14, 'ZH': 14, 'CH': 13, 'JH': 13,
+    'HH1': 10, 'HH2': 10, 'WH': 11,
+    'PP': 8, 'BB1': 8, 'BB2': 8,
+    'TT1': 5, 'TT2': 5, 'DD1': 6, 'DD2': 6,
+    'KK1': 12, 'KK2': 12, 'KK3': 16, 'GG1': 12, 'GG2': 12, 'GG3': 16,
+}
+FRICATIVE = {'SS', 'ZZ', 'FF', 'VV', 'TH', 'DH1', 'DH2', 'SH', 'ZH', 'CH', 'JH',
+             'HH1', 'HH2', 'WH'}
+def noise_for(name, kind):
+    if name not in NOISE_P: return None
+    if name in FRICATIVE and kind in ('u', 'v'): return NOISE_P[name]
+    if kind == 'u': return NOISE_P[name]          # stop bursts / aspiration
+    return None
 def frames(name):
     """[(rep, bits or None, voiced)]"""
     out = []
@@ -306,25 +332,35 @@ PERIOD_AY = PERIOD * T_BIT // T_AY      # 128
 AY_LEVELS = np.array([0x0000, 0x0385, 0x053D, 0x0770, 0x0AD7, 0x0FD5, 0x15B0, 0x230C,
                       0x2B4C, 0x43C1, 0x5A4B, 0x732F, 0x9204, 0xAFF1, 0xD921, 0xFFFF]) / 0xFFFF
 def ay_table():
-    """256 (a, b, c) triples, ascending summed level, spread as evenly as the DAC allows"""
+    """256 (a, b, c) triples, denser around mid-level, preferring even channel mixes"""
     tri = np.array([(a, b, c) for a in range(16) for b in range(16) for c in range(16)])
-    s = AY_LEVELS[tri].sum(1); order = np.argsort(s, kind='stable'); tri, s = tri[order], s[order]
-    pick = []
-    for t in np.linspace(0, 3, 256):
-        i = int(np.argmin(np.abs(s - t)))
-        while i in pick and i + 1 < len(s): i += 1
-        pick.append(i)
+    s = AY_LEVELS[tri].sum(1)
+    var = AY_LEVELS[tri].var(1)
+    # 64 levels in the quiet third, 128 around mid, 64 in the loud third
+    targets = np.concatenate([
+        np.linspace(0.0, 0.95, 64, endpoint=False),
+        np.linspace(0.95, 1.75, 128, endpoint=False),
+        np.linspace(1.75, 3.0, 64),
+    ])
+    used = np.zeros(len(s), bool); pick = []
+    for t in targets:
+        dist = np.abs(s - t); dist[used] = np.inf
+        idx = np.argpartition(dist, 24)[:24]
+        j = int(idx[np.argmin(var[idx] + 0.02 * dist[idx])])
+        used[j] = True; pick.append(j)
     pick = sorted(set(pick))
-    cand = [i for i in range(len(s)) if i not in set(pick)]
-    while len(pick) < 256:                       # fill the widest gaps with the triple nearest their middle
+    # fill any shortfall from collisions with the widest remaining gap
+    cand = [i for i in range(len(s)) if not used[i]]
+    while len(pick) < 256 and cand:
         ps = s[pick]; gaps = np.diff(ps); k = int(np.argmax(gaps)); mid = (ps[k] + ps[k + 1]) / 2
-        j = min(cand, key=lambda i: abs(s[i] - mid)); cand.remove(j); pick = sorted(pick + [j])
+        j = min(cand, key=lambda i: abs(s[i] - mid) + 0.05 * var[i])
+        cand.remove(j); pick = sorted(pick + [j])
     return tri[pick], s[pick]
 AY_TRI, AY_SUM = ay_table()
 AY_MID = 1.35                   # the summed level that stands for zero (silence, pads)
-AY_SPAN = 1.25                  # +-1.0 of the shaped signal maps to MID +- SPAN
+AY_SPAN = 1.20                  # +-1.0 of the shaped signal maps to MID +- SPAN
 AY_PAD = int(np.argmin(np.abs(AY_SUM - AY_MID)))
-AY_PRE, AY_DRIVE, AY_GAIN = 0.7, 1.2, 0.32
+AY_PRE, AY_DRIVE, AY_GAIN = 0.82, 1.15, 0.36
 def ay_shape(x):
     if AY_PRE: x = lfilter([1, -AY_PRE], [1], x) / (1 - AY_PRE)
     return np.tanh(x * AY_GAIN * AY_DRIVE) / np.tanh(AY_DRIVE)
@@ -333,29 +369,36 @@ def ay_resample(seg):
     Y = X[:n] * (PERIOD_AY / PERIOD); Y[-1] = Y[-1].real
     return np.fft.irfft(Y, PERIOD_AY)
 def ay_quant(x, e0=0.0):
-    """nearest table level with first-order error feedback; returns indexes and the carried error"""
-    out = np.zeros(len(x), np.uint8); e = e0; t = AY_MID + AY_SPAN * x
+    """nearest table level with mild 2nd-order error feedback; returns indexes and the carried error"""
+    out = np.zeros(len(x), np.uint8); e1, e2 = e0, 0.0
+    t = AY_MID + AY_SPAN * x
     for i, v in enumerate(t):
-        u = v - e; k = int(np.clip(np.searchsorted(AY_SUM, u), 1, 255))
+        u = v - (1.4 * e1 - 0.4 * e2)
+        k = int(np.clip(np.searchsorted(AY_SUM, u), 1, 255))
         if abs(AY_SUM[k - 1] - u) < abs(AY_SUM[k] - u): k -= 1
-        out[i] = k; e = AY_SUM[k] - u
-    return out, e
+        out[i] = k
+        err = AY_SUM[k] - v
+        e2, e1 = e1, err
+    return out, e1
 def frames_ay(name):
-    """as frames(), with 128 one-byte AY samples per period"""
+    """as frames(), with 128 one-byte AY samples per period and an optional noise period"""
     out = []
-    for kind, x in synth(name):
+    for kind, x in synth(name, q1=True):
         n = len(x) // PERIOD
-        if kind == 's': out.append((n, None, False)); continue
-        x = ay_shape(x); hop = hop_for(name, kind); e = 0.0
+        nz = noise_for(name, kind)
+        if kind == 's': out.append((n, None, False, None)); continue
+        x = ay_shape(x); hop = hop_for_ay(name, kind); e = 0.0
         for k in range(0, n, hop):
             rep = min(hop, n - k); seg = x[k * PERIOD:(k + 1) * PERIOD]
-            if np.abs(seg).max() < 0.01: out.append((rep, None, False)); continue
+            if np.abs(seg).max() < 0.01: out.append((rep, None, False, None)); continue
             q, e = ay_quant(ay_resample(seg), e)
-            out.append((rep, q, kind == 'v'))
+            out.append((rep, q, kind == 'v', nz))
     res = []
     for f in out:
-        if res and f[1] is None and res[-1][1] is None: res[-1] = (res[-1][0] + f[0], None, False)
-        else: res.append(f)
+        if res and f[1] is None and res[-1][1] is None:
+            res[-1] = (res[-1][0] + f[0], None, False, None)
+        else:
+            res.append(f)
     return res
 _FA = {}
 def build_frames_ay():
@@ -371,7 +414,8 @@ def play_ay(codes, F=None, pitch=NBYTE):
     F = F or build_frames_ay(); out = []; last = AY_PAD
     for c in codes:
         lv, name = c >> 6, NAMES[c & 63]; L = ay_len(pitch, lv)
-        for rep, q, v in F[name]:
+        for item in F[name]:
+            rep, q, v = item[0], item[1], item[2]
             if q is None: seg = np.full(PERIOD_AY * rep, last, np.uint8)
             else:
                 one = (np.concatenate([q[:L], np.full(max(0, L - PERIOD_AY), AY_PAD, np.uint8)]) if v else q)

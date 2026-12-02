@@ -393,23 +393,44 @@ a_p2:   ld (vdat),a
 af_next:
  IF ENGINE4
         call fetch_w
+        or a
+        jp z,a_next
+        jp p,af_dac
+        bit 6,a
+        jp z,af_sil
+        ; 11xxxxxx: noise frame. Next byte is control (bit 7 = voiced, 0-4 = period).
+        ld c,a
+        call fetch_w
+        ld (nctl),a
+        call noise_on
+        ld a,c
+        and $3F
+        ld c,a
+        jp af_got
+af_dac: call noise_off
+        ld (nctl),a
+        ld c,a
+af_got: call copy_w
+        ld ix,perbuf
+        ld hl,perbuf
+        ld a,(nctl)
+        ld d,0
+        and $C0
+        ld a,128
+        jp z,af_unv
+        ld a,(vpad)
+        ld d,a
+        ld a,(vdat)
+        jp af_unv
  ELSE
         ld a,(hl)
         inc hl
- ENDIF
         or a
         jr z,a_next
         jp m,af_sil
- IF ENGINE4
-        ld c,a
-        call copy_w
-        ld ix,perbuf
-        ld hl,perbuf            ; ays_lp reads the period through HL
- ELSE
         push hl
         pop ix
         ld c,a
- ENDIF
         ld d,0
         and $40
         ld a,128
@@ -417,6 +438,7 @@ af_next:
         ld a,(vpad)
         ld d,a
         ld a,(vdat)
+ ENDIF
 af_unv: ld (fdat),a
         ld a,d
         ld (fpad),a
@@ -452,7 +474,13 @@ af_done:
         pop hl
         jr af_next
  ENDIF
-af_sil: and $7F
+af_sil:
+ IF ENGINE4
+        call noise_off
+        and $3F
+ ELSE
+        and $7F
+ ENDIF
         ld c,a
 as_frm: ld de,1381              ; one period of silence, as the beeper player
 as_lp:  dec de
@@ -471,9 +499,51 @@ as_w:   ld a,$7F
         ld hl,FLAGS
         res 5,(hl)
 a_end:  call ay_off
+ IF ENGINE4
+        call noise_off
+ ENDIF
         call unpage
         ei
         ret
+ IF ENGINE4
+; AY mixer: $3F = tone and noise off (3-channel volume DAC). $07 = tone off,
+; noise on all three channels, so the DAC waveform amplitude-modulates the hiss.
+noise_on:
+        push af
+        and $1F
+        ld e,a
+        ld d,$07
+        call n_apply
+        pop af
+        ret
+noise_off:
+        push af
+        ld a,(nstate)
+        or a
+        jr z,n_pop
+        ld e,0
+        ld d,$3F
+        call n_apply
+n_pop:  pop af
+        ret
+n_apply: push bc
+        ld a,d
+        ld (nstate),a
+        ld bc,$FFFD
+        ld a,7
+        out (c),a
+        ld b,$BF
+        ld a,d
+        out (c),a
+        ld b,$FF
+        ld a,6
+        out (c),a
+        ld b,$BF
+        ld a,e
+        out (c),a
+        pop bc
+        ret
+ ENDIF
 ; ay_on: mixer all off (each channel = its volume), fade up to the zero level
 ay_on:  ld bc,$FFFD
         ld a,7
@@ -481,6 +551,10 @@ ay_on:  ld bc,$FFFD
         ld b,$BF
         ld a,$3F
         out (c),a
+ IF ENGINE4
+        xor a
+        ld (nstate),a
+ ENDIF
         ld e,0
 ao_lp:  call aywr
         ld a,e
