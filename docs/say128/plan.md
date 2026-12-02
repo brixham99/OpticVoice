@@ -115,3 +115,6 @@ Build step 1 put the then-current (v1.1) engine on the `say128` tape, with the O
 
 The 48K beeper path is unchanged. Next on this branch: `SOUND` / `NOISE` / `ENVELOPE` plus streams, in the same release as the stub; `PLAY` later.
 
+## 10. Status: 48K engine on the combined tape (2 December 2026)
+
+`say128.tap` now carries both machines (README, "One tape for 48K and 128K"): the loader program, then `ovcode` (the v1.1 48K beeper engine, byte for byte; `USR 45056` after `CLEAR 45055`, PROC `say48`), then banks 4, 6, 1, 3. The loader picks the machine by catching error 14 from `SAY PITCH 37`, and a 128K steps over `ovcode` with `VERIFY`, so no ROM change was needed (the released v1.1 ROMs still load the tape, and OpticOS has no 48K SAY dependency to remove). Same-sentence live Fuse 48K recordings, v1.1 tape against this one, are in `audio/say48/` with Whisper and vosk scores. Build fix: `tape_ext()` now `CLEAR`s before it writes each image into the rig, because the BASIC stack used to sit inside the bank images (about 137 stray bytes in banks 4, 6 and 1 of the earlier `say128.tap`).

@@ -93,6 +93,26 @@ limitations: [`docs/opticbasic128-say.md`](docs/opticbasic128-say.md). Listen:
     LOAD ""                     (runs SAY LOAD, then SAY "Speech is ready.")
     SAY "HELLO NATHAN"
 
+## One tape for 48K and 128K: `say128.tap` / `say128.tzx`
+
+`LOAD ""` on either machine. The auto-run program `say128` finds out which one it is (only the 128K extension ROM knows `SAY`; a 48K answers `No such PROC or FN`, error 14, which the program catches) and loads the right engine. Both need OpticOS.
+
+| Block | Bytes (tape) | Used by |
+|---|---:|---|
+| `say128` (program, the loader) | 2,112 | both |
+| `ovcode` (CODE 45056,18231; the v1.1 48K beeper engine, byte for byte) | 18,231 | 48K; a 128K steps over it with `VERIFY` |
+| `bank4` engine, `bank6`, `bank1`, `bank3` (AY data) | 16,384 + 16,171 + 16,287 + 11,242 | 128K, by `SAY LOAD` |
+
+The file is 80,577 bytes (`.tzx` 80,623). A 48K reads the first two blocks (about 20.8K, a little under two minutes at tape speed) and stops; a 128K plays past the 48K block (about 1.5 minutes extra) and loads the four banks.
+
+**48K calling convention** (the simplest that works: poke the text, then `USR`): the loader does `CLEAR 45055` and loads the engine at 45056. The text goes into the buffer at `DPEEK(45071)`, ends with a 0 (up to 250 characters), then `n = USR 45056`. `n` is the number of allophones; SPACE stops the speech. The loader defines a PROC that does exactly that, so on a 48K you can type:
+
+    say48 "Hello Nathan"
+    n = USR 45056          (say the text already in the buffer)
+    POKE 45076, 30         (pitch; 37 normal, smaller is higher)
+
+The other entry points, settings and the "SP" signature are the table in "Calling it from OpticBASIC" above. The PROC is called `say48`, not `say`, because on a 128K a PROC named `say` would take the `SAY` keyword over. On a 128K, use `SAY "..."` as before.
+
 ## Quick start
 
     LOAD ""            (opticvoice.tzx: BASIC "opticvoice" auto-runs, then CODE "ovcode")
