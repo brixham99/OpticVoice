@@ -111,5 +111,9 @@ Fuse tests for the engines follow the OpticOS plan §7, plus: 48K load, speak, `
 - No new repositories; no release until Nathan asks.
 - OpticOS will put `SOUND` / `NOISE` / `ENVELOPE` and streams in the same release as the stub; `PLAY` later. Wording: `Speech not loaded`.
 
-Build step 1 put the then-current engine on the `say128` tape. Build step 2 (Q1) is done: new `aytab`, re-synthesised allophones, AY noise on fricatives, overflow packed into the bank 4 gap, banks 6/1/3 nearly filled (bank 6: 15,811; bank 1: 16,068; bank 3: 15,957; bank 4 gap: 8,660 allophone bytes). The 48K beeper path is unchanged. Next on this branch: `SOUND` / `NOISE` / `ENVELOPE` plus streams, in the same release as the stub; `PLAY` later.
+Build step 1 put the then-current engine on the `say128` tape. Build step 2 (Q1) is done: new `aytab`, re-synthesised allophones, AY noise on fricatives, overflow packed into the bank 4 gap, banks 6/1/3 nearly filled (bank 6: 15,811; bank 1: 16,068; bank 3: 15,957; bank 4 gap: 8,660 allophone bytes). The 48K beeper path is unchanged.
+
+The first Q1 cut (`71b7adb`) left `aytab` unordered by summed level, so `ay_quant`'s `searchsorted` missed the nearest triple, and a 2nd-order error loop oscillated at 6.75 kHz (Nyquist of the 13.5 kHz rate). That is fixed on this branch: the table is sorted by summed level after the denser-mid pick, and first-order feedback is restored (the same form as v1.1). Tape size and bank packing are unchanged (65,436 bytes). Offline ASR with the same method as `tools/evaluate.py` (vosk small-en-us-0.15 and Whisper `base.en`; LCS word hits) shows the fixed Q1 path beating the beeper on vosk and matching it on Whisper within the usual ±3 point spread.
+
+Next on this branch: `SOUND` / `NOISE` / `ENVELOPE` plus streams, in the same release as the stub; `PLAY` later.
 

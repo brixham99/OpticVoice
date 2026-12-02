@@ -355,7 +355,10 @@ def ay_table():
         ps = s[pick]; gaps = np.diff(ps); k = int(np.argmax(gaps)); mid = (ps[k] + ps[k + 1]) / 2
         j = min(cand, key=lambda i: abs(s[i] - mid) + 0.05 * var[i])
         cand.remove(j); pick = sorted(pick + [j])
-    return tri[pick], s[pick]
+    # ay_quant uses searchsorted, so the table must be strictly ordered by summed level.
+    pick = np.asarray(pick)
+    order = np.argsort(s[pick], kind='stable')
+    return tri[pick][order], s[pick][order]
 AY_TRI, AY_SUM = ay_table()
 AY_MID = 1.35                   # the summed level that stands for zero (silence, pads)
 AY_SPAN = 1.20                  # +-1.0 of the shaped signal maps to MID +- SPAN
@@ -369,17 +372,20 @@ def ay_resample(seg):
     Y = X[:n] * (PERIOD_AY / PERIOD); Y[-1] = Y[-1].real
     return np.fft.irfft(Y, PERIOD_AY)
 def ay_quant(x, e0=0.0):
-    """nearest table level with mild 2nd-order error feedback; returns indexes and the carried error"""
-    out = np.zeros(len(x), np.uint8); e1, e2 = e0, 0.0
-    t = AY_MID + AY_SPAN * x
+    """nearest table level with first-order error feedback; returns indexes and the carried error.
+
+    A 2nd-order loop (tried in the first Q1 cut) was unstable at 13.5 kHz and
+    oscillated at Nyquist even with a monotonic table.  Keep this first-order
+    form, the same as v1.1: feedback is the error versus the shaped target u.
+    """
+    out = np.zeros(len(x), np.uint8); e = e0; t = AY_MID + AY_SPAN * x
     for i, v in enumerate(t):
-        u = v - (1.4 * e1 - 0.4 * e2)
+        u = v - e
         k = int(np.clip(np.searchsorted(AY_SUM, u), 1, 255))
         if abs(AY_SUM[k - 1] - u) < abs(AY_SUM[k] - u): k -= 1
         out[i] = k
-        err = AY_SUM[k] - v
-        e2, e1 = e1, err
-    return out, e1
+        e = AY_SUM[k] - u
+    return out, e
 def frames_ay(name):
     """as frames(), with 128 one-byte AY samples per period and an optional noise period"""
     out = []

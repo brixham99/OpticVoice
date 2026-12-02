@@ -1,6 +1,6 @@
 M128    equ 0
 ENGINE4 equ 0
-AYPAD   equ 125
+AYPAD   equ 128
 ; =====================================================================
 ; OpticOS Speech - phase 2: a software text-to-speech synthesiser for the
 ; 48K Spectrum running OpticOS. Text -> NRL letter-to-sound rules ->
