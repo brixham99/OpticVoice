@@ -66,6 +66,9 @@ sl_go:  pop hl
         pop bc
         ret
 speak:
+ IF ENGINE4
+        jp play_ay
+ ENDIF
  IF M128
         ld a,(DEVICE)
         or a
@@ -212,7 +215,11 @@ alook:
         and $F8
         or c
         ld bc,$7FFD
+ IF ENGINE4
+        ld (dpage),a            ; fetch_a / copy_period page; do not unmap the engine
+ ELSE
         out (c),a
+ ENDIF
 al_pg:  pop bc                  ; (label: the rig's test emulates paging here)
         ex de,hl
         ret
@@ -275,10 +282,64 @@ poffs:  db 0,4,256-4,256-7      ; pitch levels: mid, low, high, top
 
  IF M128
 ; ---------------------------------------------------------------------
+ IF ENGINE4
+; Period fetch: the engine lives in bank 4, so each AY period is copied
+; into perbuf (in bank 2) before the timed loop runs.
+perbuf  equ textbuf              ; 128 bytes; convert has finished before play
+farcode equ WS+128               ; fetch_a / copy_period run from bank 2
+fetch_w equ farcode
+copy_w  equ farcode+(copy_period-fetch_a)
+fetch_a:
+        push bc
+        push de
+        ld a,(dpage)
+        ld bc,$7FFD
+        out (c),a
+        ld hl,(dptr)
+        ld a,(hl)
+        inc hl
+        ld (dptr),hl
+        ld e,a
+        ld a,(BANKM)
+        out (c),a
+        ld a,e
+        pop de
+        pop bc
+        ret
+copy_period:
+        push af
+        push bc
+        push de
+        ld a,(dpage)
+        ld bc,$7FFD
+        out (c),a
+        ld hl,(dptr)
+        ld de,perbuf
+        ld bc,128
+        ldir
+        ld (dptr),hl
+        ld a,(BANKM)
+        ld bc,$7FFD
+        out (c),a
+        pop de
+        pop bc
+        pop af
+        ret
+fa_end:
+ ENDIF
+
 ; play_ay: HL = allophone codes, $FF ends. AY-3-8912 sample playback: tone and
 ; noise off, each sample byte indexes aytab (3 pages: volumes A, B, C), one
 ; sample every 259 T (13,513 Hz); a voiced period is 128 samples (+ pitch).
 play_ay: di
+ IF ENGINE4
+        push hl
+        ld hl,fetch_a
+        ld de,farcode
+        ld bc,fa_end-fetch_a
+        ldir
+        pop hl
+ ENDIF
         ld (qptr),hl
         xor a
         ld (STOPPED),a
@@ -326,14 +387,29 @@ a_p2:   ld (vdat),a
         ld a,c
         ld hl,dira
         call alook
-af_next: ld a,(hl)
+ IF ENGINE4
+        ld (dptr),hl
+ ENDIF
+af_next:
+ IF ENGINE4
+        call fetch_w
+ ELSE
+        ld a,(hl)
         inc hl
+ ENDIF
         or a
         jr z,a_next
         jp m,af_sil
+ IF ENGINE4
+        ld c,a
+        call copy_w
+        ld ix,perbuf
+        ld hl,perbuf            ; ays_lp reads the period through HL
+ ELSE
         push hl
         pop ix
         ld c,a
+ ENDIF
         ld d,0
         and $40
         ld a,128
@@ -366,11 +442,16 @@ af_np:  ld a,(frep)
         push ix
         pop hl
         jr af_rep
-af_done: ld de,128
+af_done:
+ IF ENGINE4
+        jr af_next
+ ELSE
+        ld de,128
         add ix,de
         push ix
         pop hl
         jr af_next
+ ENDIF
 af_sil: and $7F
         ld c,a
 as_frm: ld de,1381              ; one period of silence, as the beeper player
@@ -433,6 +514,7 @@ aw_lp:  ld b,$FF
 aw_d:   dec a
         jr nz,aw_d
         ret
+
  ENDIF
 
 ; ---------------------------------------------------------------------
