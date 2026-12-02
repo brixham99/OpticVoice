@@ -1,0 +1,25 @@
+colour     colour       PASS . . Y . Y Y Y Y
+friend     friend       PASS Y Y . . Y . Y Y
+said       said         PASS . . Y Y . . Y .
+people     people       PASS . . Y Y . . Y .
+water      water        PASS . . Y . . . Y .
+busy       busy         PASS . . Y . . . Y .
+laugh      laff         PASS . . Y Y . . Y Y
+brother    brother      PASS Y Y Y . . . Y .
+centre     senter       PASS Y . Y . Y Y Y Y
+metre      meeter       PASS . . Y . . . Y .
+neighbour  nayber       PASS . Y Y Y . Y Y .
+flavour    flayver      PASS . . Y Y Y . Y Y
+autumn     autumn       PASS . . Y . . . Y .
+believe    beleev       PASS . . Y Y . . Y .
+humour     yoomer       PASS . . Y . . . Y .
+honour     onner        PASS . . Y . . . Y Y
+theatre    theeuhter    PASS . . Y . . . Y .
+behaviour  behavior     PASS . . Y Y . . Y .
+programme  program      PASS . Y Y . . . Y .
+realise    reeuhlize    PASS Y . Y . . . Y Y
+recognise  rekkugnize   PASS . . Y . . . Y Y
+practise   praktiss     PASS . . Y . . . Y Y
+necessary  nessusserry  PASS . . Y . . . Y .
+analyse    annalize     PASS . . Y . Y . Y .
+{'beeper/word/whisper': 4, 'beeper/word/vosk': 4, 'beeper/sentence/whisper': 23, 'beeper/sentence/vosk': 7, 'ay/word/whisper': 5, 'ay/word/vosk': 3, 'ay/sentence/whisper': 24, 'ay/sentence/vosk': 9}

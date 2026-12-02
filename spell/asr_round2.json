@@ -1,0 +1,1640 @@
+[
+ {
+  "word": "school",
+  "sentence": "I go to school on the bus.",
+  "speech": "school",
+  "results": {
+   "beeper/word/whisper": [
+    "",
+    false
+   ],
+   "beeper/word/vosk": [
+    "oh",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I told you to under the...",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "i told to do them",
+    false
+   ],
+   "ay/word/whisper": [
+    "STORE",
+    false
+   ],
+   "ay/word/vosk": [
+    "",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "I owe two school under the",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "i go to school and thus",
+    true
+   ]
+  }
+ },
+ {
+  "word": "school",
+  "sentence": "I go to school on the bus.",
+  "speech": "skool",
+  "results": {
+   "beeper/word/whisper": [
+    "",
+    false
+   ],
+   "beeper/word/vosk": [
+    "oh",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I told you to under the...",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "i told to do that",
+    false
+   ],
+   "ay/word/whisper": [
+    "STORE",
+    false
+   ],
+   "ay/word/vosk": [
+    "",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "I owe two school under the",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "i go to school and thus",
+    true
+   ]
+  }
+ },
+ {
+  "word": "because",
+  "sentence": "I wore a hat because it was cold.",
+  "speech": "because",
+  "results": {
+   "beeper/word/whisper": [
+    "They cost",
+    false
+   ],
+   "beeper/word/vosk": [
+    "off",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I wanna have it off in the skull",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "i don't laugh",
+    false
+   ],
+   "ay/word/whisper": [
+    "Make off.",
+    false
+   ],
+   "ay/word/vosk": [
+    "the it off",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "I wanna have it off it last go",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "i got laid off last",
+    false
+   ]
+  }
+ },
+ {
+  "word": "because",
+  "sentence": "I wore a hat because it was cold.",
+  "speech": "bikoz",
+  "results": {
+   "beeper/word/whisper": [
+    "Take off!",
+    false
+   ],
+   "beeper/word/vosk": [
+    "",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I wanna have it as it last call",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "i don't laugh",
+    false
+   ],
+   "ay/word/whisper": [
+    "Take off",
+    false
+   ],
+   "ay/word/vosk": [
+    "the",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "I wanna have the glasses last go",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "i got laid off last",
+    false
+   ]
+  }
+ },
+ {
+  "word": "said",
+  "sentence": "Mum said it was time for bed.",
+  "speech": "sed",
+  "results": {
+   "beeper/word/whisper": [
+    "That",
+    false
+   ],
+   "beeper/word/vosk": [
+    "that",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "None said it last time, so let's",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "said last time there",
+    true
+   ],
+   "ay/word/whisper": [
+    "",
+    false
+   ],
+   "ay/word/vosk": [
+    "shit",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "None said it last time for that",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "not sure the last time for that",
+    false
+   ]
+  }
+ },
+ {
+  "word": "said",
+  "sentence": "Mum said it was time for bed.",
+  "speech": "said",
+  "results": {
+   "beeper/word/whisper": [
+    "That",
+    false
+   ],
+   "beeper/word/vosk": [
+    "that",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "None said it last time, so let's",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "said last time there",
+    true
+   ],
+   "ay/word/whisper": [
+    "",
+    false
+   ],
+   "ay/word/vosk": [
+    "shit",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "None said it last time for that",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "not sure the last time for that",
+    false
+   ]
+  }
+ },
+ {
+  "word": "grey",
+  "sentence": "The elephant is big and grey.",
+  "speech": "gray",
+  "results": {
+   "beeper/word/whisper": [
+    "",
+    false
+   ],
+   "beeper/word/vosk": [
+    "right",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "The E-F and the S-B and the A",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "now let me play",
+    false
+   ],
+   "ay/word/whisper": [
+    "Play",
+    false
+   ],
+   "ay/word/vosk": [
+    "right",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "The real end is the end grade",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "not unless and a slave",
+    false
+   ]
+  }
+ },
+ {
+  "word": "grey",
+  "sentence": "My cat is grey and white.",
+  "speech": "gray",
+  "results": {
+   "beeper/word/whisper": [
+    "",
+    false
+   ],
+   "beeper/word/vosk": [
+    "right",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I can't explain and I",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "now display",
+    false
+   ],
+   "ay/word/whisper": [
+    "Play",
+    false
+   ],
+   "ay/word/vosk": [
+    "right",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "Night at display and night",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "now you display and night",
+    false
+   ]
+  }
+ },
+ {
+  "word": "garden",
+  "sentence": "We play in the garden.",
+  "speech": "gardn",
+  "results": {
+   "beeper/word/whisper": [
+    "God!",
+    false
+   ],
+   "beeper/word/vosk": [
+    "darling",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "We play in the garden",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "we play him",
+    false
+   ],
+   "ay/word/whisper": [
+    "",
+    false
+   ],
+   "ay/word/vosk": [
+    "",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "We played in the bottom",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "play play in nevada",
+    false
+   ]
+  }
+ },
+ {
+  "word": "garden",
+  "sentence": "We play in the garden.",
+  "speech": "garden",
+  "results": {
+   "beeper/word/whisper": [
+    "Star Wars",
+    false
+   ],
+   "beeper/word/vosk": [
+    "now then",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "We play in the dark then",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "we play with and",
+    false
+   ],
+   "ay/word/whisper": [
+    "God and...",
+    false
+   ],
+   "ay/word/vosk": [
+    "it then",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "We played in the bottom",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "play play nevada and",
+    false
+   ]
+  }
+ },
+ {
+  "word": "mum",
+  "sentence": "I love my mum.",
+  "speech": "mum",
+  "results": {
+   "beeper/word/whisper": [
+    "None",
+    false
+   ],
+   "beeper/word/vosk": [
+    "none",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I have 9",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "i love night them",
+    false
+   ],
+   "ay/word/whisper": [
+    "None",
+    false
+   ],
+   "ay/word/vosk": [
+    "none",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "I love Nynon",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "i love night",
+    false
+   ]
+  }
+ },
+ {
+  "word": "mum",
+  "sentence": "I gave my mum a hug.",
+  "speech": "mum",
+  "results": {
+   "beeper/word/whisper": [
+    "None",
+    false
+   ],
+   "beeper/word/vosk": [
+    "none",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I hate my number",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "i base my number",
+    false
+   ],
+   "ay/word/whisper": [
+    "None",
+    false
+   ],
+   "ay/word/vosk": [
+    "none",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "I hate my number",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "are you guys night none of that",
+    false
+   ]
+  }
+ },
+ {
+  "word": "window",
+  "sentence": "Please open the window.",
+  "speech": "window",
+  "results": {
+   "beeper/word/whisper": [
+    "I know",
+    false
+   ],
+   "beeper/word/vosk": [
+    "right",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "Please open the line door.",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "please and line",
+    false
+   ],
+   "ay/word/whisper": [
+    "I know",
+    false
+   ],
+   "ay/word/vosk": [
+    "are you",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "Please open the line door.",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "please and nine",
+    false
+   ]
+  }
+ },
+ {
+  "word": "pretty",
+  "sentence": "What a pretty flower.",
+  "speech": "pritty",
+  "results": {
+   "beeper/word/whisper": [
+    "Please",
+    false
+   ],
+   "beeper/word/vosk": [
+    "",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "Lotta play this all",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "lol",
+    false
+   ],
+   "ay/word/whisper": [
+    "Bye-bye",
+    false
+   ],
+   "ay/word/vosk": [
+    "",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "Not a great day, soldier",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "lol",
+    false
+   ]
+  }
+ },
+ {
+  "word": "pyjamas",
+  "sentence": "I put on my pyjamas for bed.",
+  "speech": "pajahmuz",
+  "results": {
+   "beeper/word/whisper": [
+    "",
+    false
+   ],
+   "beeper/word/vosk": [
+    "enough",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I could deny that and I saw that",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "i know you know that",
+    false
+   ],
+   "ay/word/whisper": [
+    "That's enough",
+    false
+   ],
+   "ay/word/vosk": [
+    "nash",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "I put on my back and a solid",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "i built on now you know that",
+    false
+   ]
+  }
+ },
+ {
+  "word": "pyjamas",
+  "sentence": "I put on my pyjamas for bed.",
+  "speech": "pijahmuz",
+  "results": {
+   "beeper/word/whisper": [
+    "We fan up",
+    false
+   ],
+   "beeper/word/vosk": [
+    "enough",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I could deny it and I saw that",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "i am not enough for there",
+    false
+   ],
+   "ay/word/whisper": [
+    "Please send us",
+    false
+   ],
+   "ay/word/vosk": [
+    "i know",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "I put on knife and a solid",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "i built on night and i thought that",
+    false
+   ]
+  }
+ },
+ {
+  "word": "harbour",
+  "sentence": "The boats sailed into the harbour.",
+  "speech": "hahbuh",
+  "results": {
+   "beeper/word/whisper": [
+    "",
+    false
+   ],
+   "beeper/word/vosk": [
+    "",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "The most salient to the head of",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "not all you",
+    false
+   ],
+   "ay/word/whisper": [
+    "and I",
+    false
+   ],
+   "ay/word/vosk": [
+    "add up",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "The North sailed into the Hatha",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "not all say you end up",
+    false
+   ]
+  }
+ },
+ {
+  "word": "harbour",
+  "sentence": "The boats sailed into the harbour.",
+  "speech": "harber",
+  "results": {
+   "beeper/word/whisper": [
+    "I'm not a",
+    false
+   ],
+   "beeper/word/vosk": [
+    "ah",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "The most salient to the harder",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "not all you",
+    false
+   ],
+   "ay/word/whisper": [
+    "I",
+    false
+   ],
+   "ay/word/vosk": [
+    "ah",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "The North sailed into the harbor",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "not all say into",
+    false
+   ]
+  }
+ },
+ {
+  "word": "honour",
+  "sentence": "It is an honour to meet you.",
+  "speech": "onner",
+  "results": {
+   "beeper/word/whisper": [
+    "",
+    false
+   ],
+   "beeper/word/vosk": [
+    "ah",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "This is an honor to need you",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "it is no to",
+    false
+   ],
+   "ay/word/whisper": [
+    "on",
+    false
+   ],
+   "ay/word/vosk": [
+    "",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "This is an honor to me",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "it is an honor to me",
+    true
+   ]
+  }
+ },
+ {
+  "word": "rumour",
+  "sentence": "Do not spread a rumour.",
+  "speech": "roomer",
+  "results": {
+   "beeper/word/whisper": [
+    "Oh no",
+    false
+   ],
+   "beeper/word/vosk": [
+    "oh no",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "Do not spread a loom",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "there was not where",
+    false
+   ],
+   "ay/word/whisper": [
+    "",
+    false
+   ],
+   "ay/word/vosk": [
+    "the",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "Do not spread a loom",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "not man",
+    false
+   ]
+  }
+ },
+ {
+  "word": "armour",
+  "sentence": "The knight wore shiny armour.",
+  "speech": "armer",
+  "results": {
+   "beeper/word/whisper": [
+    "All in Earth.",
+    false
+   ],
+   "beeper/word/vosk": [
+    "the",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "The night will shine in honor",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "not night long",
+    false
+   ],
+   "ay/word/whisper": [
+    "I am a",
+    false
+   ],
+   "ay/word/vosk": [
+    "",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "and I will shine the honor",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "not night long shy they are",
+    false
+   ]
+  }
+ },
+ {
+  "word": "labour",
+  "sentence": "Building a wall is hard labour.",
+  "speech": "layber",
+  "results": {
+   "beeper/word/whisper": [
+    "Later",
+    false
+   ],
+   "beeper/word/vosk": [
+    "where are you",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "Live in the Wallace Hall of Labor",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "a long way",
+    false
+   ],
+   "ay/word/whisper": [
+    "Hey",
+    false
+   ],
+   "ay/word/vosk": [
+    "well",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "Willing the knowledge of the flavor",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "well i'm not all his holiday",
+    false
+   ]
+  }
+ },
+ {
+  "word": "travelled",
+  "sentence": "We travelled home by train.",
+  "speech": "travveld",
+  "results": {
+   "beeper/word/whisper": [
+    "",
+    false
+   ],
+   "beeper/word/vosk": [
+    "now",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "We travel home by train",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "we travel by plane",
+    false
+   ],
+   "ay/word/whisper": [
+    "To LLL",
+    false
+   ],
+   "ay/word/vosk": [
+    "yeah",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "We travel all night rain",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "way to after all guy time",
+    false
+   ]
+  }
+ },
+ {
+  "word": "travelled",
+  "sentence": "We travelled home by train.",
+  "speech": "travuld",
+  "results": {
+   "beeper/word/whisper": [
+    "To have a look",
+    false
+   ],
+   "beeper/word/vosk": [
+    "to add on",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "We travel home by train",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "lead to add value to aim",
+    false
+   ],
+   "ay/word/whisper": [
+    "To the other",
+    false
+   ],
+   "ay/word/vosk": [
+    "at all",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "We travel all night rain",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "to add all night time",
+    false
+   ]
+  }
+ },
+ {
+  "word": "favourite",
+  "sentence": "Blue is my favourite colour.",
+  "speech": "fayvrit",
+  "results": {
+   "beeper/word/whisper": [
+    "Fade with",
+    false
+   ],
+   "beeper/word/vosk": [
+    "favorite",
+    true
+   ],
+   "beeper/sentence/whisper": [
+    "Blue is nice, a good color",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "my night lately",
+    false
+   ],
+   "ay/word/whisper": [
+    "Save it",
+    false
+   ],
+   "ay/word/vosk": [
+    "favorite",
+    true
+   ],
+   "ay/sentence/whisper": [
+    "This nice, favorite color",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "the night favorite color",
+    true
+   ]
+  }
+ },
+ {
+  "word": "favourite",
+  "sentence": "Pizza is my favourite food.",
+  "speech": "fayvrit",
+  "results": {
+   "beeper/word/whisper": [
+    "Fade with",
+    false
+   ],
+   "beeper/word/vosk": [
+    "favorite",
+    true
+   ],
+   "beeper/sentence/whisper": [
+    "With this knife I've made with the",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "if night lately",
+    false
+   ],
+   "ay/word/whisper": [
+    "Save it",
+    false
+   ],
+   "ay/word/vosk": [
+    "favorite",
+    true
+   ],
+   "ay/sentence/whisper": [
+    "This is my favorite set",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "this is my favorite",
+    true
+   ]
+  }
+ },
+ {
+  "word": "organise",
+  "sentence": "We will organise a party.",
+  "speech": "orrganize",
+  "results": {
+   "beeper/word/whisper": [
+    "All of them are nice.",
+    false
+   ],
+   "beeper/word/vosk": [
+    "all of a nice",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "We will all have an ice-a-dollate",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "we all have a nice",
+    false
+   ],
+   "ay/word/whisper": [
+    "All of them ice.",
+    false
+   ],
+   "ay/word/vosk": [
+    "nice",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "We will all of that ice a party",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "all have a nice",
+    false
+   ]
+  }
+ },
+ {
+  "word": "organise",
+  "sentence": "We will organise a party.",
+  "speech": "or gun ize",
+  "results": {
+   "beeper/word/whisper": [
+    "All the nice",
+    false
+   ],
+   "beeper/word/vosk": [
+    "oh i'm biased",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "We will all deny SAGALITA",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "please them are you",
+    false
+   ],
+   "ay/word/whisper": [
+    "All in the nice.",
+    false
+   ],
+   "ay/word/vosk": [
+    "a nice",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "We will all deny society",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "well all a nice",
+    false
+   ]
+  }
+ },
+ {
+  "word": "memorise",
+  "sentence": "Try to memorise the poem.",
+  "speech": "memmorize",
+  "results": {
+   "beeper/word/whisper": [
+    "and then all I",
+    false
+   ],
+   "beeper/word/vosk": [
+    "men nor life",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "Try to analyze the colon",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "july two men nor life and",
+    false
+   ],
+   "ay/word/whisper": [
+    "in all eyes",
+    false
+   ],
+   "ay/word/vosk": [
+    "men are life",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "Try to memorize the poem",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "july two men nor life and",
+    false
+   ]
+  }
+ },
+ {
+  "word": "recognise",
+  "sentence": "I did not recognise you.",
+  "speech": "rekkugnize",
+  "results": {
+   "beeper/word/whisper": [
+    "Where's that knife?",
+    false
+   ],
+   "beeper/word/vosk": [
+    "nice",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I did not recognize you",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "i got nice",
+    false
+   ],
+   "ay/word/whisper": [
+    "Let go of nice",
+    false
+   ],
+   "ay/word/vosk": [
+    "that got nice",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "I did not recognize her",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "i did not recognize",
+    true
+   ]
+  }
+ },
+ {
+  "word": "jewellery",
+  "sentence": "Gran wears lots of jewellery.",
+  "speech": "jool ree",
+  "results": {
+   "beeper/word/whisper": [
+    "",
+    false
+   ],
+   "beeper/word/vosk": [
+    "",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "Glamdly with lots of truly",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "you have to",
+    false
+   ],
+   "ay/word/whisper": [
+    "",
+    false
+   ],
+   "ay/word/vosk": [
+    "",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "And we lost lots of food",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "the landlines lots of to",
+    false
+   ]
+  }
+ },
+ {
+  "word": "jewellery",
+  "sentence": "Gran wears lots of jewellery.",
+  "speech": "jooelree",
+  "results": {
+   "beeper/word/whisper": [
+    "Finally",
+    false
+   ],
+   "beeper/word/vosk": [
+    "namely",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "Glamdly with lots of jelly",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "you have to manually",
+    false
+   ],
+   "ay/word/whisper": [
+    "Finally",
+    false
+   ],
+   "ay/word/vosk": [
+    "",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "Gladly with lots of family",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "the landlines lots of",
+    false
+   ]
+  }
+ },
+ {
+  "word": "catalogue",
+  "sentence": "We read the toy catalogue.",
+  "speech": "kattalog",
+  "results": {
+   "beeper/word/whisper": [
+    "CUT A LIE",
+    false
+   ],
+   "beeper/word/vosk": [
+    "",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "We left the toy cat a lot",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "please let me tell you",
+    false
+   ],
+   "ay/word/whisper": [
+    "Get a lot",
+    false
+   ],
+   "ay/word/vosk": [
+    "lot",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "We let the toy get out",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "natalia lot",
+    false
+   ]
+  }
+ },
+ {
+  "word": "dialogue",
+  "sentence": "Read the dialogue out loud.",
+  "speech": "dyalog",
+  "results": {
+   "beeper/word/whisper": [
+    "Die-a-a",
+    false
+   ],
+   "beeper/word/vosk": [
+    "god",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "Let the die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die die",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "laugh out loud",
+    false
+   ],
+   "ay/word/whisper": [
+    "Bye bye",
+    false
+   ],
+   "ay/word/vosk": [
+    "guy",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "Reda da ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya ya",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "not a lot out of",
+    false
+   ]
+  }
+ },
+ {
+  "word": "apologise",
+  "sentence": "I want to apologise.",
+  "speech": "uhpollujize",
+  "results": {
+   "beeper/word/whisper": [
+    "The",
+    false
+   ],
+   "beeper/word/vosk": [
+    "nice",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I went to the college ice",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "are to guys",
+    false
+   ],
+   "ay/word/whisper": [
+    "I'm not a choice",
+    false
+   ],
+   "ay/word/vosk": [
+    "guys",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "I went to the other side",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "are you guys",
+    false
+   ]
+  }
+ },
+ {
+  "word": "apologise",
+  "sentence": "I want to apologise.",
+  "speech": "apollujize",
+  "results": {
+   "beeper/word/whisper": [
+    "and I'll enjoy",
+    false
+   ],
+   "beeper/word/vosk": [
+    "nice",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I am too",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "are you guys",
+    false
+   ],
+   "ay/word/whisper": [
+    "and I'll try",
+    false
+   ],
+   "ay/word/vosk": [
+    "guys",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "I went to the other side",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "are you and two guys",
+    false
+   ]
+  }
+ },
+ {
+  "word": "rhythm",
+  "sentence": "Dance to the rhythm of the drum.",
+  "speech": "ridhum",
+  "results": {
+   "beeper/word/whisper": [
+    "Later",
+    false
+   ],
+   "beeper/word/vosk": [
+    "are you from",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "Dance to the lip of the run",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "to have not around",
+    false
+   ],
+   "ay/word/whisper": [
+    "",
+    false
+   ],
+   "ay/word/vosk": [
+    "they are",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "Thanks to the late one of the one",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "that's too late and of not around",
+    false
+   ]
+  }
+ },
+ {
+  "word": "rhythm",
+  "sentence": "Dance to the rhythm of the drum.",
+  "speech": "rithum",
+  "results": {
+   "beeper/word/whisper": [
+    "with a",
+    false
+   ],
+   "beeper/word/vosk": [
+    "are you from",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "Dance to the rhythm of the run",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "to me if i'm not around",
+    false
+   ],
+   "ay/word/whisper": [
+    "Listen",
+    false
+   ],
+   "ay/word/vosk": [
+    "listen",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "Thanks to the reason of the run",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "that's to place and i'm not around",
+    false
+   ]
+  }
+ },
+ {
+  "word": "necessary",
+  "sentence": "Is a coat necessary today?",
+  "speech": "nessussairy",
+  "results": {
+   "beeper/word/whisper": [
+    "This is LA",
+    false
+   ],
+   "beeper/word/vosk": [
+    "necessarily",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "This is a cold NASA semi-tidy",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "a national family today",
+    false
+   ],
+   "ay/word/whisper": [
+    "Nessa Salle",
+    false
+   ],
+   "ay/word/vosk": [
+    "nasa salad",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "This at all, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA, NASA",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "a shutout necessarily today",
+    false
+   ]
+  }
+ },
+ {
+  "word": "necessary",
+  "sentence": "Is a coat necessary today?",
+  "speech": "nessusserry",
+  "results": {
+   "beeper/word/whisper": [
+    "That's not the reason",
+    false
+   ],
+   "beeper/word/vosk": [
+    "nasa",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "It's a cold mess of early today",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "a national earlier today",
+    false
+   ],
+   "ay/word/whisper": [
+    "NASA",
+    false
+   ],
+   "ay/word/vosk": [
+    "nasa",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "This I told necessary to I",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "a shutout necessarily today",
+    false
+   ]
+  }
+ },
+ {
+  "word": "licence",
+  "sentence": "You need a licence to drive a car.",
+  "speech": "lysense",
+  "results": {
+   "beeper/word/whisper": [
+    "Listen",
+    false
+   ],
+   "beeper/word/vosk": [
+    "please and",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "You'll need a sense to drive a car",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "no reason to live",
+    false
+   ],
+   "ay/word/whisper": [
+    "Listen",
+    false
+   ],
+   "ay/word/vosk": [
+    "they and",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "You'll need a listen to life apart",
+    false
+   ],
+   "ay/sentence/vosk": [
+    "the leash and to alive",
+    false
+   ]
+  }
+ },
+ {
+  "word": "practise",
+  "sentence": "I practise the piano every day.",
+  "speech": "praktiss",
+  "results": {
+   "beeper/word/whisper": [
+    "Bye!",
+    false
+   ],
+   "beeper/word/vosk": [
+    "",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I practice the final everyday",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "i and all day",
+    false
+   ],
+   "ay/word/whisper": [
+    "Lattice",
+    false
+   ],
+   "ay/word/vosk": [
+    "",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "I practice the final everyday",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "i practise not be handled every day",
+    true
+   ]
+  }
+ }
+]

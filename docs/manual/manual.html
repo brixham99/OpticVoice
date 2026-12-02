@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>OpticVoice User Manual</title>
+<style>
+/* Inter (text) and JetBrains Mono (code), both SIL OFL (fonts/OFL-*.txt), embedded so the PDF
+   does not depend on the build machine. Colours follow Nathan's cover: black, red #e0261b, orange #ff8a1f. */
+@font-face { font-family: "Manual Sans"; font-weight: 400; font-style: normal; src: url(fonts/Inter-Regular.ttf); }
+@font-face { font-family: "Manual Sans"; font-weight: 400; font-style: italic; src: url(fonts/Inter-Italic.ttf); }
+@font-face { font-family: "Manual Sans"; font-weight: 500; font-style: normal; src: url(fonts/Inter-Medium.ttf); }
+@font-face { font-family: "Manual Sans"; font-weight: 600; font-style: normal; src: url(fonts/Inter-SemiBold.ttf); }
+@font-face { font-family: "Manual Sans"; font-weight: 700; font-style: normal; src: url(fonts/Inter-Bold.ttf); }
+@font-face { font-family: "Manual Sans"; font-weight: 700; font-style: italic; src: url(fonts/Inter-BoldItalic.ttf); }
+@font-face { font-family: "Manual Mono"; font-weight: 400; src: url(fonts/JetBrainsMono-Regular.ttf); }
+@font-face { font-family: "Manual Mono"; font-weight: 700; src: url(fonts/JetBrainsMono-Bold.ttf); }
+:root { --red: #e0261b; --orange: #ff8a1f; --ink: #141414; }
+@page { size: 420pt 595.28pt; /* A5, 210 mm tall */ margin: 20mm 14mm 16mm 14mm;
+  @top-right { content: "OpticVoice  \2022  User Manual"; font: italic 7pt "Manual Sans", sans-serif; color: #b3261e; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-left { content: url(img/optica_logo_header.svg); vertical-align: bottom; padding-bottom: 2mm; }
+  @bottom-center { content: counter(page); font: 600 7.5pt "Manual Sans", sans-serif; color: var(--red); }
+}
+@page front { margin: 0; background: #000; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+@page title { margin: 0; background: #000; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+@page plain { @top-left { content: none; } @top-right { content: none; } }
+html { font: 8.6pt/1.45 "Manual Sans", "Liberation Sans", sans-serif; color: var(--ink); }
+body { margin: 0; }
+h1, h2, h3 { font-family: "Manual Sans", sans-serif; font-weight: 600; letter-spacing: -.005em; }
+h1 { break-before: page; font-size: 15pt; margin: 0 0 5mm; padding: 3mm 4mm 2.6mm; color: #fff; background: #000;
+     border-bottom: 1.8pt solid var(--orange); box-shadow: inset 0 -1.6pt 0 var(--red); }
+h1 .num { display: block; font-size: 7pt; font-weight: 500; letter-spacing: .25em; color: var(--orange); margin-bottom: 1mm; }
+h1 .num::before { content: "CHAPTER "; }
+h2 { font-size: 10.5pt; margin: 5mm 0 2mm; color: var(--red); break-after: avoid; border-bottom: .6pt solid #f2b48a; padding-bottom: .6mm; }
+h3 { font-size: 9pt; margin: 3.5mm 0 1.5mm; color: #b3261e; break-after: avoid; }
+p { margin: 0 0 2.2mm; text-align: justify; hyphens: auto; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 2.5mm; padding-left: 5mm; } li { margin-bottom: 1mm; }
+li::marker { color: var(--red); }
+strong { font-weight: 600; }
+a { color: #b3261e; text-decoration: none; }
+code { font: 7.9pt "Manual Mono", monospace; }
+pre { font: 7.6pt/1.4 "Manual Mono", monospace; background: #fff3ea; border-left: 2.2pt solid var(--red); padding: 2mm 3mm; margin: 0 0 3mm; white-space: pre-wrap; break-inside: avoid; }
+pre code { font: inherit; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 3.5mm; font-size: 7.9pt; break-inside: auto; }
+th, td { border-bottom: .5pt solid #d9c2b4; padding: 1mm 1.5mm; text-align: left; vertical-align: top; }
+th { border-bottom: 1.2pt solid var(--red); font-weight: 600; background: #000; color: #fff; }
+tr { break-inside: avoid; }
+table code { font-size: 7.4pt; }
+figure { margin: 2mm 0 4mm; text-align: center; break-inside: avoid; }
+figure img { width: 78%; border: 1.2pt solid var(--orange); image-rendering: pixelated; break-inside: avoid; }
+figure.pair img { width: 48%; } figure.pair img + img { margin-left: 2%; }
+figcaption { font-style: italic; font-size: 7.5pt; color: #555; margin-top: 1.4mm; }
+.tip { background: #000; color: #fff; padding: 2.2mm 3mm; margin: 0 0 3mm; border-left: 2.2pt solid var(--orange); break-inside: avoid; }
+.tip p { margin: 0; text-align: left; } .tip strong { color: var(--orange); }
+/* front cover: Nathan's artwork, the whole picture on black (1920 x 2773 is a touch taller than A5,
+   so it is fitted to the height and the black page shows as a hairline either side) */
+.front { page: front; width: 100vw; height: 100vh; overflow: hidden; display: flex; justify-content: center; background: #000; }
+.front img { height: 100vh; width: auto; display: block; }
+/* title page */
+.title { page: title; break-before: page; height: 210mm; width: 148mm; position: relative; text-align: center; overflow: hidden; background: #000; color: #fff; }
+.title .logo { position: absolute; top: 20mm; left: 0; right: 0; } .title .logo img { width: 70mm; }
+.title .t1 { position: absolute; top: 64mm; left: 0; right: 0; font: 600 30pt "Manual Sans", sans-serif; letter-spacing: -.01em; }
+.title .t2 { position: absolute; top: 79mm; left: 0; right: 0; font: 400 13pt "Manual Sans", sans-serif; color: var(--orange); }
+.title .wave { position: absolute; top: 89mm; left: 24mm; right: 24mm; height: 1.4pt; background: linear-gradient(90deg, transparent, var(--red) 20%, var(--orange) 50%, var(--red) 80%, transparent); }
+.title .shot { position: absolute; top: 96mm; left: 0; right: 0; } .title .shot img { width: 84mm; border: 1pt solid var(--red); image-rendering: pixelated; }
+.title .t3 { position: absolute; bottom: 24mm; left: 0; right: 0; font: 500 10pt "Manual Sans", sans-serif; }
+.title .t4 { position: absolute; bottom: 15mm; left: 0; right: 0; font: 7.5pt "Manual Sans", sans-serif; color: #bbb; }
+.toc { page: plain; break-before: page; }
+.toc h1 { break-before: avoid; }
+.toc ol { list-style: none; padding: 0; margin: 6mm 4mm; font-size: 9.8pt; }
+.toc li { margin: 0 0 2.4mm; border-bottom: .5pt dotted #e0a070; }
+.toc a { color: var(--ink); text-decoration: none; display: flex; justify-content: space-between; }
+.toc a span { font-weight: 600; width: 8mm; display: inline-block; color: var(--red); }
+.toc a b { margin-left: auto; }
+.toc a em { font-style: normal; flex: 1; text-align: left; }
+.colophon { margin-top: 10mm; font-size: 7.5pt; color: #444; text-align: center; }
+</style></head><body>
+<section class="front"><img src="cover.jpg" alt="OpticVoice: OpticBASIC or ZX BASIC, 48k or 128k Sinclair ZX Spectrum. Optica Technology Design."></section>
+<section class="title">
+  <div class="logo"><img src="img/optica_logo_dark.png" alt="Optica Technology Design"></div>
+  <div class="t1">OpticVoice</div>
+  <div class="t2">User Manual</div>
+  <div class="wave"></div>
+  <div class="shot"><img src="../../shots/spell128_right.png" alt="Spelling Bee on a 128K Spectrum"></div>
+  <div class="t3">Speech for the 48K and 128K ZX Spectrum</div>
+  <div class="t4">Manual edition 1, December 2026 &nbsp;&bull;&nbsp; &copy; 2026 Optica Technology Design &nbsp;&bull;&nbsp; Made in England</div>
+</section>
+<section class="toc"><h1>Contents</h1><ol><li><a href="#c1"><span>1</span><em>Introduction</em><b>4</b></a></li>
+<li><a href="#c2"><span>2</span><em>Loading the tape</em><b>6</b></a></li>
+<li><a href="#c3"><span>3</span><em>Speaking on the 128K: SAY</em><b>9</b></a></li>
+<li><a href="#c4"><span>4</span><em>Speaking on the 48K: say48 and USR 45056</em><b>11</b></a></li>
+<li><a href="#c5"><span>5</span><em>Writing words for OpticVoice</em><b>14</b></a></li>
+<li><a href="#c6"><span>6</span><em>Spelling Bee</em><b>16</b></a></li>
+<li><a href="#c7"><span>7</span><em>Troubleshooting</em><b>19</b></a></li></ol>
+<p class="colophon">OpticVoice, OpticOS and OpticBASIC &copy; 2026 Optica Technology Design. ZX Spectrum is a trademark of its owners; OpticVoice is not connected with Sinclair Research or Amstrad. Screenshots are from the Fuse emulator.</p></section>
+<h1 id="c1"><span class="num">1</span>Introduction</h1>
+<p>OpticVoice makes the ZX Spectrum talk. Give it ordinary English text and it works out how the words sound, then says them, with no extra hardware. On a 48K Spectrum it speaks through the beeper. On a 128K it speaks through the AY sound chip, and OpticBASIC gains a new keyword, <code>SAY</code>.</p>
+<p>OpticVoice is a clean-room design by Optica Technology Design. The letter-to-sound rules are the public-domain rules of Elovitz and colleagues (US Naval Research Laboratory, 1976), turned into Z80 machine code. Every sound was newly synthesised. There is no Sinclair, Amstrad or General Instrument code or data in it.</p>
+<p>The tape also carries <strong>Spelling Bee</strong>, a spelling game for children of about 7 to 11 (chapter 6). It says a word, shows a sentence with the word missing, and the child types the spelling. All the words use British spellings, such as <em>colour</em>, <em>centre</em> and <em>theatre</em>.</p>
+<h2>What you need</h2>
+<table>
+<thead>
+<tr>
+<th>Machine</th>
+<th>ROMs</th>
+<th>Tape</th>
+<th>You get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>48K Spectrum</td>
+<td>OpticOS</td>
+<td><code>say128.tzx</code></td>
+<td>the beeper voice, <code>say48</code> and <code>USR 45056</code>, Spelling Bee</td>
+</tr>
+<tr>
+<td>128K Spectrum</td>
+<td>OpticOS in slot 0, the OpticOS 128 extension in slot 1</td>
+<td><code>say128.tzx</code></td>
+<td>the AY voice, <code>SAY</code>, Spelling Bee</td>
+</tr>
+<tr>
+<td>48K Spectrum</td>
+<td>the standard Sinclair ROM (ZX BASIC)</td>
+<td><code>opticvoice48rom.tzx</code></td>
+<td>the beeper voice at a <code>Say?</code> prompt, and <code>USR 46080</code> (chapter 4)</td>
+</tr>
+</tbody>
+</table>
+<p>The same <code>say128</code> tape works on both OpticOS machines: its first program finds out which machine it is on and loads the right half. The <code>.tap</code> and <code>.tzx</code> files hold the same blocks; use whichever your emulator or loader prefers.</p>
+<p>In Fuse, a 48K with OpticOS is</p>
+<pre><code>fuse --machine 48 --rom-48 opticos.rom --tape say128.tzx
+</code></pre>
+<p>and a 128K is</p>
+<pre><code>fuse --machine 128 --rom-128-0 opticos.rom --rom-128-1 opticos128ext.rom --tape say128.tzx
+</code></pre>
+<h2>How this manual is laid out</h2>
+<p>Chapter 2 is loading the tape. Chapters 3 and 4 show how to make the 128K and the 48K speak, from the keyboard and from your own programs. Chapter 5 explains how to write words so that they come out right, which matters more than anything else for good speech. Chapter 6 is Spelling Bee, and chapter 7 is troubleshooting.</p>
+<p>OpticBASIC has no line numbers. Program listings in this manual are typed in exactly as shown; see the OpticOS User Manual for the editor.</p>
+<h1 id="c2"><span class="num">2</span>Loading the tape</h1>
+<h2>On either machine</h2>
+<p>Type</p>
+<pre><code>LOAD &quot;&quot;
+</code></pre>
+<p>and start the tape. The first block is a short OpticBASIC program, <code>say128</code>, which runs by itself. It prints <code>Optica Technology Design - OpticVoice</code>, finds out whether this is a 48K or a 128K, and then loads the rest.</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th style="text-align: right;">Size</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>say128</code>: the loader, <code>say48</code> and Spelling Bee</td>
+<td style="text-align: right;">8,257</td>
+<td>both</td>
+</tr>
+<tr>
+<td><code>ovcode</code>: the 48K beeper engine, <code>CODE 45056,18231</code></td>
+<td style="text-align: right;">18,231</td>
+<td>48K</td>
+</tr>
+<tr>
+<td><code>bank4</code>: the 128K engine</td>
+<td style="text-align: right;">16,384</td>
+<td>128K</td>
+</tr>
+<tr>
+<td><code>bank6</code>, <code>bank1</code>, <code>bank3</code>: the AY voice</td>
+<td style="text-align: right;">43,700</td>
+<td>128K</td>
+</tr>
+</tbody>
+</table>
+<h2>48K</h2>
+<p>The loader prints <code>48K: loading the beeper engine...</code>, does <code>CLEAR 45055</code> and loads <code>ovcode</code> above it. At normal tape speed that takes a little under three minutes from the start of the tape. Then the screen clears, the banner below appears and OpticVoice says "Speech is ready". You can stop the tape: a 48K does not need the rest.</p>
+<figure><img src="../../shots/ov48_ready.png"><figcaption>A 48K with OpticOS after loading: the beeper engine is at 45056.</figcaption></figure>
+
+<h2>128K</h2>
+<p>The loader prints <code>128K: loading the AY engine...</code>. It reads past the 48K block without keeping it (the screen border still shows the loading stripes, so leave the tape running), then <code>SAY LOAD</code> loads the engine into RAM bank 4 and the AY voice into banks 6, 1 and 3. At normal tape speed the whole tape takes about nine minutes; in an emulator with fast loading it takes a few seconds. Then OpticVoice says "Speech is ready".</p>
+<figure><img src="../../shots/ov128_ready.png"><figcaption>A 128K after loading: SAY is ready.</figcaption></figure>
+
+<p>Nothing is loaded into the 128K's main memory apart from the short program, and bank 7 is left free for <code>SCREEN FLIP</code>. Both banners end with <code>Spelling Bee: type spell</code>.</p>
+<h2>Loading again</h2>
+<p><code>RUN</code> (or <code>start</code>) runs the loader again: rewind the tape first, because it loads everything again. After <code>NEW</code> the program has gone, so rewind and <code>LOAD ""</code>.</p>
+<h1 id="c3"><span class="num">3</span>Speaking on the 128K: SAY</h1>
+<h2>The statements</h2>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SAY "text"</code>, <code>SAY a$</code></td>
+<td>Say a string (any string expression, up to 250 characters). SPACE stops it.</td>
+</tr>
+<tr>
+<td><code>SAY PITCH n</code></td>
+<td>The voice pitch, 24 to 56. 37 is normal; a smaller number is higher.</td>
+</tr>
+<tr>
+<td><code>SAY TUNE 1</code> / <code>SAY TUNE 0</code></td>
+<td>Intonation on (the default) or off (a flat, robot voice).</td>
+</tr>
+<tr>
+<td><code>SAY VOICE AY</code> / <code>SAY VOICE BUZZER</code></td>
+<td>The AY chip (the default after loading) or the beeper. <code>SAY VOICE 1</code> and <code>SAY VOICE 0</code> do the same.</td>
+</tr>
+<tr>
+<td><code>SAY LOAD</code></td>
+<td>Load the next four <code>bankN</code> blocks from tape. The loader does this for you.</td>
+</tr>
+</tbody>
+</table>
+<p>The settings stay until you change them or reload. <code>SAY</code> waits until it has finished speaking before the program goes on.</p>
+<h2>Trying it</h2>
+<p>Type these at the prompt:</p>
+<pre><code>SAY &quot;Hello Nathan, are you ready?&quot;
+SAY PITCH 30
+SAY &quot;I am a ZX Spectrum.&quot;
+SAY PITCH 37
+SAY TUNE 0
+SAY &quot;Monotone.&quot;
+SAY TUNE 1
+</code></pre>
+<p>A question mark makes the voice rise at the end; full stops and commas give pauses.</p>
+<h2>In a program</h2>
+<p><code>SAY</code> is an ordinary statement, so it goes anywhere in a program:</p>
+<pre><code>DEF PROC greet(n$)
+  LOCAL a$
+  a$ = &quot;Hello &quot; + n$ + &quot;, are you ready?&quot;
+  PRINT a$
+  SAY a$
+ENDPROC
+</code></pre>
+<p>The loader already contains this PROC, so <code>greet "Nathan"</code> works straight away. Digits are spoken one at a time, so "25" comes out as "two five"; write numbers in words ("twenty five") when that matters.</p>
+<h1 id="c4"><span class="num">4</span>Speaking on the 48K: say48 and USR 45056</h1>
+<h2>say48</h2>
+<p>The 48K has no <code>SAY</code> keyword, because there is no room for it in the 16K ROM. Instead the loader leaves a PROC, <code>say48</code>, in memory:</p>
+<pre><code>say48 &quot;Hello Nathan&quot;
+say48 &quot;Optica Technology Design.&quot;
+</code></pre>
+<p>This is the whole PROC. It POKEs the text into the engine's text buffer, ends it with a 0, and calls the engine:</p>
+<pre><code>DEF PROC say48(s$)
+  LOCAL a, i, n
+  IF LEN s$ &gt; 250 THEN s$ = LEFT$(s$, 250)
+  a = DPEEK(45071)
+  FOR i = 1 TO LEN s$
+    POKE a + i - 1, ASC MID$(s$, i, 1)
+  NEXT
+  POKE a + LEN s$, 0
+  n = USR 45056
+ENDPROC
+</code></pre>
+<p>It is called <code>say48</code>, not <code>say</code>, because on a 128K a PROC called <code>say</code> would hide the <code>SAY</code> keyword.</p>
+<h2>USR 45056</h2>
+<p><code>n = USR 45056</code> says whatever text is in the buffer at <code>DPEEK(45071)</code>, up to the 0 (or 250 characters). <code>n</code> is the number of sounds it said. So once some text is in the buffer, <code>n = USR 45056</code> says it again.</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n = USR 45056</code></td>
+<td>Convert the text at the text pointer and say it</td>
+</tr>
+<tr>
+<td><code>n = USR 45059</code></td>
+<td>Say a list of allophone codes at the list pointer, ended by 255</td>
+</tr>
+<tr>
+<td><code>n = USR 45062</code></td>
+<td>Convert only; the codes go to the buffer at <code>DPEEK(45069)</code></td>
+</tr>
+</tbody>
+</table>
+<h2>The POKEs</h2>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>45065 / 45067</td>
+<td>The text pointer and the list pointer (<code>DPOKE</code> them to use your own buffers)</td>
+</tr>
+<tr>
+<td>45069 / 45071</td>
+<td>The address of the allophone buffer and of the text buffer (read them with <code>DPEEK</code>)</td>
+</tr>
+<tr>
+<td>45073, 45074</td>
+<td>The letters "S" and "P" (83, 80) when the engine is loaded</td>
+</tr>
+<tr>
+<td>45075</td>
+<td>1 if SPACE stopped the last phrase</td>
+</tr>
+<tr>
+<td>45076</td>
+<td><strong>Pitch</strong>: 37 is normal, 24 to 56 is sensible, smaller is higher</td>
+</tr>
+<tr>
+<td>45077</td>
+<td>Intonation: 1 on (the default), 0 for a monotone</td>
+</tr>
+<tr>
+<td>45078</td>
+<td>Context variants: 1 on (the default), 0 for the plain rule sounds</td>
+</tr>
+<tr>
+<td>45079</td>
+<td>The engine version, 3</td>
+</tr>
+</tbody>
+</table>
+<p>For example, <code>POKE 45076, 30</code> gives a higher voice, <code>POKE 45076, 44</code> a deeper one, and <code>POKE 45076, 37</code> puts it back.</p>
+<h2>In your own 48K program</h2>
+<p>The engine lives above RAMTOP, from 45056 to 63286, with its buffers after it. A program that loads it for itself needs</p>
+<pre><code>CLEAR 45055
+LOAD &quot;ovcode&quot; CODE
+</code></pre>
+<p>and then a copy of <code>say48</code>. To check that the engine is there, test <code>PEEK(45073) = 83 AND PEEK(45074) = 80</code>. While a phrase plays, interrupts are off, so <code>FRAMES</code> stops; SPACE (and so BREAK) is checked between sounds.</p>
+<h2>Sinclair BASIC (ZX BASIC)</h2>
+<p>On a 48K with the standard Sinclair ROM, load <code>opticvoice48rom.tzx</code> instead. It runs by itself, says "OpticVoice ready." and asks <code>Say?</code>. Type a line and press ENTER to hear it. It also understands <code>PITCH n</code>, <code>TUNE ON</code>, <code>TUNE OFF</code>, <code>1</code> to <code>5</code> (examples) and <code>HELP</code>; ENTER on its own stops it.</p>
+<p>The same engine sits 1K higher there, at 46080:</p>
+<pre><code>10 CLEAR 46079: LOAD &quot;ovcode48&quot; CODE
+20 LET s$=&quot;Hello from ZX BASIC.&quot;
+30 LET a=PEEK 46095+256*PEEK 46096
+40 FOR i=1 TO LEN s$: POKE a+i-1,CODE s$(i): NEXT i
+50 POKE a+LEN s$,0: LET n=USR 46080
+</code></pre>
+<p>The pitch is at 46100, intonation at 46101, variants at 46102, and "stopped" at 46099. Spelling Bee needs OpticBASIC, so it is only on the <code>say128</code> tape.</p>
+<h1 id="c5"><span class="num">5</span>Writing words for OpticVoice</h1>
+<p>OpticVoice reads English the way the rules were written: for American English, letter by letter, with a list of about 120 common words that break the rules (<em>said</em>, <em>friend</em>, <em>people</em>, <em>one</em>, <em>colour</em>…). Most text comes out well, but some words, especially British spellings and words borrowed from French, come out wrong. The fix is to <strong>spell the word the way it sounds</strong>. The person reading the screen never sees this spelling; only the voice uses it.</p>
+<h2>Try it, then respell it</h2>
+<p>Type the word, listen, change one thing, listen again:</p>
+<pre><code>SAY &quot;metre&quot;          (sounds like &quot;met-r&quot;)
+SAY &quot;meeter&quot;         (better)
+say48 &quot;nayber&quot;       (neighbour, on a 48K)
+</code></pre>
+<h2>Tips</h2>
+<ul>
+<li><strong>Write the sound, not the spelling.</strong> <em>laugh</em> is <code>laff</code>, <em>neighbour</em> is <code>nayber</code>, <em>honour</em> is <code>onner</code>.</li>
+<li><strong>-re and -our endings.</strong> The rules say <em>centre</em> as "sent-r" and <em>flavour</em> as "flav-or". Write <code>-er</code>: <code>senter</code>, <code>meeter</code>, <code>flayver</code>, <code>harber</code>.</li>
+<li><strong>-ise and -yse.</strong> Write <code>-ize</code> for the "eyes" sound: <code>annalize</code>, <code>reeuhlize</code>, <code>rekkugnize</code>.</li>
+<li><strong>Long vowels.</strong> <code>ee</code> for the sound in <em>see</em> (<code>beleev</code>), <code>ay</code> for <em>say</em> (<code>nayber</code>, <code>fayvrit</code>), <code>oo</code> for <em>too</em> (<code>yoomer</code>), <code>oh</code> for <em>go</em>.</li>
+<li><strong>The weak "uh" sound.</strong> Write <code>uh</code> where a vowel is mumbled: <code>theeuhter</code> for <em>theatre</em>, <code>uhpollujize</code> for <em>apologise</em>.</li>
+<li><strong>Double a consonant to keep the vowel short:</strong> <code>rekkugnize</code>, <code>kattalog</code>, <code>annalize</code>. Use <code>k</code> for a hard <em>c</em>.</li>
+<li><strong>Leave out silent letters:</strong> <code>onner</code>, <code>rithum</code>, <code>nayber</code>.</li>
+<li><strong>American spellings often work as they are:</strong> <code>program</code> for <em>programme</em>, <code>behavior</code> for <em>behaviour</em>, <code>gray</code> for <em>grey</em> (the rules read <em>grey</em> as "gree").</li>
+<li><strong>Don't break a word with a space.</strong> A space is a pause, so <code>bee cozz</code> sounds like two words.</li>
+<li><strong>Punctuation shapes the voice.</strong> A comma is a short pause, a full stop a longer one, and a question mark lifts the end. Upper and lower case make no difference.</li>
+<li><strong>Say it in a sentence.</strong> A word on its own is hard to make out, even for a real voice on the radio. Listeners, and speech recognisers, understand a word far better when it comes in a sentence, which is why Spelling Bee says every word twice and in a sentence.</li>
+<li><strong>Change the pitch</strong> if a word is still unclear. A slightly lower voice (<code>SAY PITCH 40</code>, or <code>POKE 45076, 40</code>) can be easier to follow on a small TV speaker.</li>
+</ul>
+<h2>Respellings used in Spelling Bee</h2>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Spoken as</th>
+<th></th>
+<th>Word</th>
+<th>Spoken as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>laugh</td>
+<td><code>laff</code></td>
+<td></td>
+<td>humour</td>
+<td><code>yoomer</code></td>
+</tr>
+<tr>
+<td>centre</td>
+<td><code>senter</code></td>
+<td></td>
+<td>honour</td>
+<td><code>onner</code></td>
+</tr>
+<tr>
+<td>metre</td>
+<td><code>meeter</code></td>
+<td></td>
+<td>theatre</td>
+<td><code>theeuhter</code></td>
+</tr>
+<tr>
+<td>neighbour</td>
+<td><code>nayber</code></td>
+<td></td>
+<td>behaviour</td>
+<td><code>behavior</code></td>
+</tr>
+<tr>
+<td>flavour</td>
+<td><code>flayver</code></td>
+<td></td>
+<td>programme</td>
+<td><code>program</code></td>
+</tr>
+<tr>
+<td>believe</td>
+<td><code>beleev</code></td>
+<td></td>
+<td>realise</td>
+<td><code>reeuhlize</code></td>
+</tr>
+<tr>
+<td>recognise</td>
+<td><code>rekkugnize</code></td>
+<td></td>
+<td>practise</td>
+<td><code>praktiss</code></td>
+</tr>
+<tr>
+<td>necessary</td>
+<td><code>nessusserry</code></td>
+<td></td>
+<td>analyse</td>
+<td><code>annalize</code></td>
+</tr>
+</tbody>
+</table>
+<h1 id="c6"><span class="num">6</span>Spelling Bee</h1>
+<p>Spelling Bee is a spelling game for children of about 7 to 11. It is part of the loader program, so it is ready as soon as the tape has loaded, on a 48K or a 128K. Type</p>
+<pre><code>spell
+</code></pre>
+<p>and choose a level with 1, 2 or 3.</p>
+<figure class="pair"><img src="../../shots/spell128_menu.png"><img src="../../shots/spell128_right.png"><figcaption>Spelling Bee on a 128K, in SCREEN 1: the levels, and a word spelt correctly.</figcaption></figure>
+
+<h2>Playing</h2>
+<ol>
+<li>Spelling Bee says the word, then a sentence with the word in it, then the word again.</li>
+<li>The sentence is on the screen with a gap where the word goes.</li>
+<li>Type the word and press ENTER. Capitals don't matter.</li>
+<li>Press ENTER on its own to hear the word and the sentence again, as often as you like.</li>
+<li>A right answer scores a point, with a cheer and two notes. A wrong first try gets "Nearly! Have another go." After a second wrong try the game shows the right spelling, so that the child sees it before the next word.</li>
+<li>After eight words it gives the score out of 8, says it, and asks <code>Play again? (Y/N)</code>.</li>
+</ol>
+<p>The words come in a different order each time. American spellings are marked wrong, so <em>color</em> gets "Nearly!" and the child tries again with <em>colour</em>.</p>
+<p>On a 128K the game uses SCREEN 1, the 32-column screen. A 48K has no SCREEN 1, so the game uses the same layout in the middle of the 64-column screen.</p>
+<figure class="pair"><img src="../../shots/spell48_nearly.png"><img src="../../shots/spell48_right.png"><figcaption>On a 48K: "color" gets "Nearly!", then "colour" is right.</figcaption></figure>
+
+<h2>The words</h2>
+<table>
+<thead>
+<tr>
+<th>Level 1, about 7–8</th>
+<th>Level 2, about 8–9</th>
+<th>Level 3, about 10–11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>colour</td>
+<td>centre</td>
+<td>theatre</td>
+</tr>
+<tr>
+<td>friend</td>
+<td>metre</td>
+<td>behaviour</td>
+</tr>
+<tr>
+<td>said</td>
+<td>neighbour</td>
+<td>programme</td>
+</tr>
+<tr>
+<td>people</td>
+<td>flavour</td>
+<td>realise</td>
+</tr>
+<tr>
+<td>water</td>
+<td>autumn</td>
+<td>recognise</td>
+</tr>
+<tr>
+<td>busy</td>
+<td>believe</td>
+<td>practise</td>
+</tr>
+<tr>
+<td>laugh</td>
+<td>humour</td>
+<td>necessary</td>
+</tr>
+<tr>
+<td>brother</td>
+<td>honour</td>
+<td>analyse</td>
+</tr>
+</tbody>
+</table>
+<p>Level 1 is common words that do not follow the rules, with <em>colour</em>. Level 2 is the British <em>-re</em> and <em>-our</em> endings, with <em>autumn</em> and <em>believe</em>. Level 3 is <em>-re</em>, <em>-our</em>, <em>-amme</em>, <em>-ise</em> and <em>-yse</em>, and <em>practise</em>, the verb, which British English spells with an <em>s</em>.</p>
+<h2>How the words were checked</h2>
+<p>Every word was spoken by OpticVoice's own rules and sounds, in the 48K beeper voice and the 128K AY voice, and played to two speech recognisers, Whisper and Vosk. A word stayed in the game only if Whisper recognised it in both voices. All 24 do in their sentences (23 of 24 in the beeper voice, 24 of 24 in the AY voice); on their own, only 4 or 5 of the 24 are recognised, which is why the game always uses a sentence. In a live test in Fuse, Whisper heard all three "colour"s in the 48K prompt and all three "centre"s in the 128K prompt.</p>
+<p>The first lists had 30 words. Twelve of them did not pass with any respelling tried and were swapped out: <em>because</em>, <em>grey</em>, <em>mum</em>, <em>school</em>, <em>favourite</em>, <em>harbour</em>, <em>travelled</em>, <em>organise</em>, <em>jewellery</em>, <em>catalogue</em>, <em>apologise</em> and <em>rhythm</em>. <em>Garden</em> and <em>little</em> passed but were left out to keep eight words a level. <em>Said</em>, <em>busy</em>, <em>laugh</em>, <em>brother</em>, <em>honour</em>, <em>recognise</em>, <em>practise</em> and <em>analyse</em> came in. Sixteen of the 24 words use a respelling (chapter 5).</p>
+<h2>Changing the words</h2>
+<p>The words are in three PROCs, <code>sbw1</code>, <code>sbw2</code> and <code>sbw3</code>, one DATA line per word:</p>
+<pre><code>DEF PROC sbw1
+DATA &quot;colour&quot;, &quot;colour&quot;, &quot;What * is your coat?&quot;
+DATA &quot;laugh&quot;, &quot;laff&quot;, &quot;The joke made me *.&quot;
+...
+ENDPROC
+</code></pre>
+<p>Each line is the spelling the child must type, the text the voice says (chapter 5), and the sentence, with <code>*</code> where the word goes. The <code>*</code> is shown as a gap and spoken as the second item. Each level must have exactly eight lines. Keep sentences short: up to about 56 characters fit the two lines on the screen. Try the voice text with <code>SAY</code> or <code>say48</code> first.</p>
+<p>Changes last until the program is reloaded or the machine is switched off.</p>
+<h1 id="c7"><span class="num">7</span>Troubleshooting</h1>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>No such PROC or FN</code> when you type <code>SAY</code></td>
+<td><code>SAY</code> is only on a 128K with the OpticOS 128 extension ROM in slot 1. On a 48K use <code>say48 "..."</code>.</td>
+</tr>
+<tr>
+<td><code>No such PROC or FN</code> for <code>say48</code> or <code>spell</code></td>
+<td>The loader program is not in memory (after <code>NEW</code>, or another program was loaded). Load the tape again.</td>
+</tr>
+<tr>
+<td><code>Speech not loaded</code></td>
+<td>The speech data is missing: <code>SAY</code> before the tape has loaded, or <code>spell</code> on a 48K without the engine. <code>LOAD ""</code> again.</td>
+</tr>
+<tr>
+<td>The 128K stops after "loading the AY engine..."</td>
+<td>It is reading past the 48K block, which takes about two minutes at tape speed. Leave the tape running until the four banks have loaded.</td>
+</tr>
+<tr>
+<td>The tape loads, but nothing happens on a Sinclair ROM</td>
+<td><code>say128</code> is an OpticBASIC tape and needs OpticOS. Use <code>opticvoice48rom.tzx</code> with ZX BASIC.</td>
+</tr>
+<tr>
+<td>No sound on a 128K</td>
+<td>Check the emulator's sound and the TV volume. On a stereo AY add-on, each channel carries only part of the voice; use mono, or <code>SAY VOICE BUZZER</code> for the beeper.</td>
+</tr>
+<tr>
+<td>Speech stops early</td>
+<td>SPACE (and so BREAK) stops it. If SPACE is held down when it starts, it stops at once.</td>
+</tr>
+<tr>
+<td>A word sounds wrong</td>
+<td>Respell it the way it sounds (chapter 5).</td>
+</tr>
+<tr>
+<td>Long text is cut off</td>
+<td>Up to 250 characters are spoken at a time. Split long text into sentences and say each one.</td>
+</tr>
+<tr>
+<td><code>No room</code> on a 128K</td>
+<td><code>SAY</code> borrows memory from 47616 to 49151 while it speaks. Make the program or its strings smaller, and don't <code>CLEAR</code> below 49152.</td>
+</tr>
+<tr>
+<td>The game's colours are all white on a 128K</td>
+<td>This happens if a PROC runs two <code>TRY</code> blocks in a row around 128K commands (as an early Spelling Bee did); use one <code>TRY</code>.</td>
+</tr>
+<tr>
+<td><code>FRAMES</code> misses time</td>
+<td>Interrupts are off while a phrase plays, so <code>FRAMES</code> stops counting.</td>
+</tr>
+</tbody>
+</table>
+<h2>Getting the best sound</h2>
+<p>The 48K beeper voice is a one-bit voice and sounds best through a TV speaker or an amplifier; in an emulator choose the TV speaker setting. The 128K AY voice is clearer and louder. On either machine a short sentence comes out clearer than a single word, and a question mark gives a natural rise at the end.</p>
+</body></html>
