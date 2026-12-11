@@ -8,6 +8,8 @@ speaks through the beeper; on a 128K it speaks through the AY chip, and OpticBAS
 SP0256-style allophones, all newly synthesised. One tape, `say128.tzx`, works on both
 machines and carries **Spelling Bee**, a British-English spelling game for children of 7–11.
 
+**Needs OpticOS.** On a 48K or a 128K you need the OpticOS ROM, and on a 128K the extension ROM as well: `opticos.rom` and `opticos128ext.rom` from the [OpticOS v1.2 release](https://github.com/brixham99/OpticOS/releases/tag/v1.2). OpticVoice releases the speech tapes; OpticOS v1.2 keeps only a `SAY` stub that says `Speech not loaded` until `say128` has been loaded. No ROM is included here.
+
 **Manual:** [`docs/manual/OpticVoice_User_Manual.pdf`](docs/manual/OpticVoice_User_Manual.pdf)
 (A5): loading, `SAY`, `say48` and `USR 45056`, writing words phonetically, Spelling Bee and
 troubleshooting. Built from `docs/manual/manual.md` by `docs/manual/build.py`.
@@ -110,8 +112,8 @@ Listen: [`audio/opticvoice48rom_sample.mp3`](audio/opticvoice48rom_sample.mp3) (
 
 On a 128K with OpticOS in ROM slot 0 and the new **extension ROM** in slot 1 (built by
 `tools/gen.py` as `build/opticos128ext.rom`, from `src/ext128_main.asm` and the speech
-code), `SAY` is a statement: no CLEAR, nothing resident in RAM. OpticOS needs a
-14-byte hook, on its branch `opticos128-say`. Design, syntax, the hook and the
+code), `SAY` is a statement: no CLEAR, nothing resident in RAM, once the engine tape has been loaded. OpticOS needs a
+14-byte hook, which is in the main ROM from OpticOS v1.1. Design, syntax, the hook and the
 limitations: [`docs/opticbasic128-say.md`](docs/opticbasic128-say.md). Listen:
 [`audio/say_demo.mp3`](audio/say_demo.mp3) (Fuse: SAY with the AY, a PROC, then the beeper).
 
@@ -460,7 +462,7 @@ model in `ref/vosk/`.
     python3 tools/test_play.py "text" …    # USR 45056 in the rig; speaker edges vs the reference; SPACE stop; audio/*.wav
     python3 tools/fuse_test.py     # real Fuse 48K: OpticVoice start-up, Say?, PITCH/TUNE, SPACE, quit; shots/ov_spoken.png, audio/ov_*.wav
     BUILD=128 python3 tools/test_play.py "text" …   # 128K build: beeper from bank 4, AY path with paging emulated
-    python3 tools/fuse_say_test.py # real Fuse 128K, OpticOS 128 (branch ROM + extension ROM): SAY; shots/say_*.png, audio/say_*.wav
+    python3 tools/fuse_say_test.py # real Fuse 128K, OpticOS 128 (v1.2 ROM + extension ROM): SAY; shots/say_*.png, audio/say_*.wav
     python3 tools/fuse128_test.py  # real Fuse 128K: speech128.tzx, AY and beeper; shots/fuse128_*.png, audio/fuse128_*.wav
     python3 tools/evaluate.py --asr vosk,whisper [--tools DIR] [--mode bits|float|ay] [--set main|held]
 

@@ -2,7 +2,7 @@
 
 Design only. No engine, tape or manual work in this phase. British English.
 
-This is the **OpticVoice** plan, matching the OpticOS document on branch `say128-remodel` (`docs/say128/plan.md` in [brixham99/OpticOS](https://github.com/brixham99/OpticOS)). Nathan, 2 December 2026: SAY leaves the OpticOS extension ROM and becomes tape-only, with a higher-quality AY voice; all SAY material lives in this repository; OpticVoice is productised in the same spirit as OpticOS, and gains utilities, starting with a UK-spelling program for children.
+This is the **OpticVoice** plan, matching the OpticOS document in [OpticOS v1.2](https://github.com/brixham99/OpticOS/releases/tag/v1.2) (`docs/say128/plan.md` in [brixham99/OpticOS](https://github.com/brixham99/OpticOS)). Nathan, 2 December 2026: SAY leaves the OpticOS extension ROM and becomes tape-only, with a higher-quality AY voice; all SAY material lives in this repository; OpticVoice is productised in the same spirit as OpticOS, and gains utilities, starting with a UK-spelling program for children.
 
 Ask before opening any new repository or publishing a release. This repo, [brixham99/OpticVoice](https://github.com/brixham99/OpticVoice), is the one.
 

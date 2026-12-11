@@ -1,5 +1,7 @@
 # OpticBASIC 128: SAY (design and phase 1 prototype)
 
+> **Note (December 2026):** this is the original design note for the prototype. The 14-byte hook is now part of the main ROM in [OpticOS v1.2](https://github.com/brixham99/OpticOS/releases/tag/v1.2), so "branch" below means that release. The speech engine is no longer in the extension ROM: it loads from the `say128` tape, and the ROM keeps only a `SAY` stub.
+
 `SAY "HELLO NATHAN"` typed at the OpticBASIC prompt on a 128K Spectrum, spoken by
 OpticVoice (phase 3 voice) through the AY chip or the beeper. Only OpticOS ROMs
 are used: OpticOS in ROM slot 0, and a new clean-room **extension ROM** in slot 1.
