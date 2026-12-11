@@ -1,25 +1,51 @@
+<p align="center"><img src="docs/cover/opticvoice_cover_web.jpg" width="400" alt="OpticVoice: OpticBASIC or ZX BASIC, 48k or 128k Sinclair ZX Spectrum. Optica Technology Design"></p>
+
 # OpticVoice
 
-**OpticVoice** is a software text-to-speech synthesiser for the 48K Spectrum running
-**OpticOS**, driven from OpticBASIC. Text is converted to SP0256-style
-allophones by the NRL/Elovitz letter-to-sound rules (in Z80 machine code), refined
-with context variants and a simple intonation pass, and played from
-pre-synthesised 1-bit allophones held in RAM through the beeper (port 254, bit 4).
-No extra hardware is needed.
+**OpticVoice** is text-to-speech for the ZX Spectrum, with no extra hardware. On a 48K it
+speaks through the beeper; on a 128K it speaks through the AY chip, and OpticBASIC gains a
+`SAY` keyword. Text goes through the public-domain NRL letter-to-sound rules (in Z80 code) to
+SP0256-style allophones, all newly synthesised. One tape, `say128.tzx`, works on both
+machines and carries **Spelling Bee**, a British-English spelling game for children of 7–11.
 
-**New in phase 3:** a **128K version** that plays through the **AY-3-8912** (4-bit
-sample playback on all three channels, about 8 bits of level) with its sound data in
-**paged 16K RAM banks**, a small resident player below $C000, and a documented bank
-format and API for a future OpticBASIC 128K extension ([below](#128k-version-ay-3-8912-and-paged-banks)).
-The beeper voice is still there on both machines (D switches on the 128K). Also: word
-stress, and about 80 new exception words.
+**Manual:** [`docs/manual/OpticVoice_User_Manual.pdf`](docs/manual/OpticVoice_User_Manual.pdf)
+(A5): loading, `SAY`, `say48` and `USR 45056`, writing words phonetically, Spelling Bee and
+troubleshooting. Built from `docs/manual/manual.md` by `docs/manual/build.py`.
 
-**Listen:** [`audio/opticvoice_sample.mp3`](audio/opticvoice_sample.mp3) (OpticVoice 48K in Fuse: "OpticVoice ready.", "Hello Nathan, are you ready?", "Welcome to OpticVoice."),
-[`audio/compare_beeper_ay.mp3`](audio/compare_beeper_ay.mp3) (beeper, then AY: "Hello Nathan", "Hello Nathan, are you ready?", recorded from Fuse),
-[`audio/presets_ay.mp3`](audio/presets_ay.mp3) (AY presets, from Fuse),
-[`audio/presets_all.mp3`](audio/presets_all.mp3) (the three presets, beeper),
-[`audio/question.mp3`](audio/question.mp3) ("Hello Nathan, are you ready?"),
-[`audio/compare_phase1_phase2.mp3`](audio/compare_phase1_phase2.mp3) (each phrase as phase 1, then phase 2).
+| 48K (beeper) | 128K (AY) | Spelling Bee |
+|---|---|---|
+| ![OpticVoice on a 48K after LOAD "": the engine at 45056, say48 and the POKEs](shots/ov48_ready.png) | ![OpticVoice on a 128K after LOAD "": SAY ready](shots/ov128_ready.png) | ![Spelling Bee on a 128K in SCREEN 1: a word spelt right](shots/spell128_right.png) |
+| `say48 "Hello Nathan"`, `n = USR 45056`, `POKE 45076, 30` | `SAY "Hello Nathan"`, `SAY PITCH 30` | type `spell` on either machine |
+
+Screens from Fuse 1.6.0 (SDL, 3x) with the OpticOS ROMs, captured by
+`spell/test/spell_test.py`.
+
+**Listen:** [`audio/opticvoice_sample.mp3`](audio/opticvoice_sample.mp3) (48K),
+[`audio/compare_beeper_ay.mp3`](audio/compare_beeper_ay.mp3) (beeper, then AY),
+[`audio/say_demo.mp3`](audio/say_demo.mp3) (128K `SAY`).
+
+## Spelling Bee
+
+Type `spell` after loading `say128.tzx`. It says a word, a sentence with the word in it, and
+the word again, shows the sentence with a gap, and the child types the spelling: two goes
+per word, a cheer and a score out of 8, and ENTER on its own to hear it again. American
+spellings are marked wrong (*color* gets "Nearly!"). It is OpticBASIC with no line numbers,
+inside the loader program (`say128.bas`, PROCs `spell` and `sb...`): SCREEN 1 on a 128K,
+the same 32-column layout centred on the 48K's 64-column screen.
+
+| Level 1 (7–8) | colour, friend, said, people, water, busy, laugh, brother |
+|---|---|
+| **Level 2 (8–9)** | centre, metre, neighbour, flavour, autumn, believe, humour, honour |
+| **Level 3 (10–11)** | theatre, behaviour, programme, realise, recognise, practise, necessary, analyse |
+
+Every word was rendered by the engine's own rules and sounds, beeper and AY, and checked
+with Whisper and Vosk (`spell/asr_words.py`, `spell/final_check.py`, results in
+`spell/asr_final.json`): Whisper hears all 24 in their sentences (beeper 23/24, AY 24/24),
+but only 4–5 of 24 said alone, so the game always uses the sentence. Twelve first-choice
+words failed with every respelling tried and were swapped out; 16 of the 24 use a phonetic
+respelling (`laff`, `senter`, `nayber`, `rekkugnize`…; manual chapter 5). Live in Fuse,
+Whisper heard "color … color … color" in the 48K prompt and "center … center … center" in
+the 128K one (`spell/test/live_asr.json`, audio in `spell/audio/`).
 
 ## OpticVoice 48K in Fuse with the OpticOS ROM
 
@@ -92,6 +118,26 @@ limitations: [`docs/opticbasic128-say.md`](docs/opticbasic128-say.md). Listen:
     fuse --machine 128 --rom-128-0 opticos.rom --rom-128-1 build/opticos128ext.rom --tape say128.tzx
     LOAD ""                     (runs SAY LOAD, then SAY "Speech is ready.")
     SAY "HELLO NATHAN"
+
+## One tape for 48K and 128K: `say128.tap` / `say128.tzx`
+
+`LOAD ""` on either machine. The auto-run program `say128` finds out which one it is (only the 128K extension ROM knows `SAY`; a 48K answers `No such PROC or FN`, error 14, which the program catches) and loads the right engine. Both need OpticOS.
+
+| Block | Bytes (tape) | Used by |
+|---|---:|---|
+| `say128` (program: the loader, `say48`, Spelling Bee) | 8,257 | both |
+| `ovcode` (CODE 45056,18231; the v1.1 48K beeper engine, byte for byte) | 18,231 | 48K; a 128K steps over it with `VERIFY` |
+| `bank4` engine, `bank6`, `bank1`, `bank3` (AY data) | 16,384 + 16,171 + 16,287 + 11,242 | 128K, by `SAY LOAD` |
+
+The file is 86,722 bytes (`.tzx` 86,768). At standard tape speed a 48K reads the first two blocks (26.5K, about 2 min 50 s) and stops; a 128K plays past the 48K block and loads the four banks (about 8 min 50 s in all).
+
+**48K calling convention** (the simplest that works: poke the text, then `USR`): the loader does `CLEAR 45055` and loads the engine at 45056. The text goes into the buffer at `DPEEK(45071)`, ends with a 0 (up to 250 characters), then `n = USR 45056`. `n` is the number of allophones; SPACE stops the speech. The loader defines a PROC that does exactly that, so on a 48K you can type:
+
+    say48 "Hello Nathan"
+    n = USR 45056          (say the text already in the buffer)
+    POKE 45076, 30         (pitch; 37 normal, smaller is higher)
+
+The other entry points, settings and the "SP" signature are the table in "Calling it from OpticBASIC" below. The PROC is called `say48`, not `say`, because on a 128K a PROC named `say` would take the `SAY` keyword over. On a 128K, use `SAY "..."` as before.
 
 ## Quick start
 

@@ -1,0 +1,972 @@
+{
+ "colour": {
+  "level": "Level 1 (about 7-8)",
+  "speech": "colour",
+  "sentence": "What * is your coat?",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "Hello",
+    false
+   ],
+   "beeper/word/vosk": [
+    "",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "The color is your little",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "not gone",
+    false
+   ],
+   "ay/word/whisper": [
+    "Color",
+    true
+   ],
+   "ay/word/vosk": [
+    "color",
+    true
+   ],
+   "ay/sentence/whisper": [
+    "That color is y'all cold",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "lol color is your the told",
+    true
+   ]
+  }
+ },
+ "friend": {
+  "level": "Level 1 (about 7-8)",
+  "speech": "friend",
+  "sentence": "My best * lives next door.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "Friend",
+    true
+   ],
+   "beeper/word/vosk": [
+    "friend",
+    true
+   ],
+   "beeper/sentence/whisper": [
+    "Nightless and light's next dollar",
+    false
+   ],
+   "beeper/sentence/vosk": [
+    "nightmare from right",
+    false
+   ],
+   "ay/word/whisper": [
+    "friend",
+    true
+   ],
+   "ay/word/vosk": [
+    "sen",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "My best friend lives next all",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "now you best friend lives next",
+    true
+   ]
+  }
+ },
+ "said": {
+  "level": "Level 1 (about 7-8)",
+  "speech": "said",
+  "sentence": "Mum * it was time for bed.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "That",
+    false
+   ],
+   "beeper/word/vosk": [
+    "that",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "None said it last time, so let's",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "said last time there",
+    true
+   ],
+   "ay/word/whisper": [
+    "",
+    false
+   ],
+   "ay/word/vosk": [
+    "shit",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "None said it last time for that",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "not sure the last time for that",
+    false
+   ]
+  }
+ },
+ "people": {
+  "level": "Level 1 (about 7-8)",
+  "speech": "people",
+  "sentence": "Lots of * came to the fair.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "Please",
+    false
+   ],
+   "beeper/word/vosk": [
+    "",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "Lots of people came to the ceiling",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "lot of people came to fail",
+    true
+   ],
+   "ay/word/whisper": [
+    "",
+    false
+   ],
+   "ay/word/vosk": [
+    "",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "Lots of people came to the ceiling",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "lol came to sell",
+    false
+   ]
+  }
+ },
+ "water": {
+  "level": "Level 1 (about 7-8)",
+  "speech": "water",
+  "sentence": "Please may I have some *?",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "Bye bye.",
+    false
+   ],
+   "beeper/word/vosk": [
+    "no",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "Please may I have some water?",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "please make i",
+    false
+   ],
+   "ay/word/whisper": [
+    "Okay",
+    false
+   ],
+   "ay/word/vosk": [
+    "yeah",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "Please may I have some water",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "please they are you sunday",
+    false
+   ]
+  }
+ },
+ "busy": {
+  "level": "Level 1 (about 7-8)",
+  "speech": "busy",
+  "sentence": "The shops are very * today.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "This is...",
+    false
+   ],
+   "beeper/word/vosk": [
+    "they see",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "The songs are very busy today",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "not daily they see today",
+    false
+   ],
+   "ay/word/whisper": [
+    "Listen",
+    false
+   ],
+   "ay/word/vosk": [
+    "they issue",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "The shots are very busy today",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "not shop fairly easy today",
+    false
+   ]
+  }
+ },
+ "laugh": {
+  "level": "Level 1 (about 7-8)",
+  "speech": "laff",
+  "sentence": "The joke made me *.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "",
+    false
+   ],
+   "beeper/word/vosk": [
+    "well",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "The whole made me laugh",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "not all made me laugh",
+    true
+   ],
+   "ay/word/whisper": [
+    "That's",
+    false
+   ],
+   "ay/word/vosk": [
+    "",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "The whole made me laugh",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "not all made me laugh",
+    true
+   ]
+  }
+ },
+ "brother": {
+  "level": "Level 1 (about 7-8)",
+  "speech": "brother",
+  "sentence": "My * is older than me.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "brother",
+    true
+   ],
+   "beeper/word/vosk": [
+    "brother",
+    true
+   ],
+   "beeper/sentence/whisper": [
+    "My brother is older than me",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "now",
+    false
+   ],
+   "ay/word/whisper": [
+    "",
+    false
+   ],
+   "ay/word/vosk": [
+    "the other",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "My brother is older than me",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "neither latter is all",
+    false
+   ]
+  }
+ },
+ "centre": {
+  "level": "Level 2 (about 8-9)",
+  "speech": "senter",
+  "sentence": "The ball landed in the * of the pitch.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "Center",
+    true
+   ],
+   "beeper/word/vosk": [
+    "sam",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "The law landed in the center of the way",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "not all of them",
+    false
+   ],
+   "ay/word/whisper": [
+    "Center",
+    true
+   ],
+   "ay/word/vosk": [
+    "center",
+    true
+   ],
+   "ay/sentence/whisper": [
+    "Not all landed in the center of the woods.",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "not all land the center of not",
+    true
+   ]
+  }
+ },
+ "metre": {
+  "level": "Level 2 (about 8-9)",
+  "speech": "meeter",
+  "sentence": "The table is one * long.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "Nita",
+    false
+   ],
+   "beeper/word/vosk": [
+    "please",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "The table is one meter long",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "not right away from me",
+    false
+   ],
+   "ay/word/whisper": [
+    "Later",
+    false
+   ],
+   "ay/word/vosk": [
+    "the",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "The table is 1 meter on",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "not a dollar is none",
+    false
+   ]
+  }
+ },
+ "neighbour": {
+  "level": "Level 2 (about 8-9)",
+  "speech": "nayber",
+  "sentence": "Our * has a fluffy cat.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "NAYA",
+    false
+   ],
+   "beeper/word/vosk": [
+    "neighbor",
+    true
+   ],
+   "beeper/sentence/whisper": [
+    "Our neighbor has a fluffic hat",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "our neighbor",
+    true
+   ],
+   "ay/word/whisper": [
+    "NAYER",
+    false
+   ],
+   "ay/word/vosk": [
+    "neighbor",
+    true
+   ],
+   "ay/sentence/whisper": [
+    "Our neighbor has a flufficat",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "our left sick",
+    false
+   ]
+  }
+ },
+ "flavour": {
+  "level": "Level 2 (about 8-9)",
+  "speech": "flayver",
+  "sentence": "Which * of crisps do you like?",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "Later",
+    false
+   ],
+   "beeper/word/vosk": [
+    "play",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "This flavor of crisp-sto-ing like",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "flavor of place",
+    true
+   ],
+   "ay/word/whisper": [
+    "flavor",
+    true
+   ],
+   "ay/word/vosk": [
+    "player",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "This flavor of this stunning light",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "the flavor of place like",
+    true
+   ]
+  }
+ },
+ "autumn": {
+  "level": "Level 2 (about 8-9)",
+  "speech": "autumn",
+  "sentence": "Leaves fall from the trees in *.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "Oh, done.",
+    false
+   ],
+   "beeper/word/vosk": [
+    "oh",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "Please fall from the trees in autumn",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "please please",
+    false
+   ],
+   "ay/word/whisper": [
+    "So done.",
+    false
+   ],
+   "ay/word/vosk": [
+    "done",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "Leaves fall from the trees in autumn",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "please call from utterly insane",
+    false
+   ]
+  }
+ },
+ "believe": {
+  "level": "Level 2 (about 8-9)",
+  "speech": "beleev",
+  "sentence": "I * you can do it.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "They leave",
+    false
+   ],
+   "beeper/word/vosk": [
+    "maybe",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I believe you can do this",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "i believe",
+    true
+   ],
+   "ay/word/whisper": [
+    "",
+    false
+   ],
+   "ay/word/vosk": [
+    "they are",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "I believe you can do it",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "are you really can",
+    false
+   ]
+  }
+ },
+ "humour": {
+  "level": "Level 2 (about 8-9)",
+  "speech": "yoomer",
+  "sentence": "Grandad has a great sense of *.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "",
+    false
+   ],
+   "beeper/word/vosk": [
+    "don't know",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "Glend that has a great sense of humor",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "come and play them",
+    false
+   ],
+   "ay/word/whisper": [
+    "",
+    false
+   ],
+   "ay/word/vosk": [
+    "",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "Grandad has a great sense of humor",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "the land that played sense of",
+    false
+   ]
+  }
+ },
+ "honour": {
+  "level": "Level 2 (about 8-9)",
+  "speech": "onner",
+  "sentence": "It is an * to meet you.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "",
+    false
+   ],
+   "beeper/word/vosk": [
+    "ah",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "This is an honor to need you",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "it is no to",
+    false
+   ],
+   "ay/word/whisper": [
+    "on",
+    false
+   ],
+   "ay/word/vosk": [
+    "",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "This is an honor to me",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "it is an honor to be",
+    true
+   ]
+  }
+ },
+ "theatre": {
+  "level": "Level 3 (about 10-11)",
+  "speech": "theeuhter",
+  "sentence": "We saw a play at the *.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "See ya",
+    false
+   ],
+   "beeper/word/vosk": [
+    "",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "We saw a play at the theater",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "we play",
+    false
+   ],
+   "ay/word/whisper": [
+    "See you later",
+    false
+   ],
+   "ay/word/vosk": [
+    "she",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "We saw a play at the theater",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "we play",
+    false
+   ]
+  }
+ },
+ "behaviour": {
+  "level": "Level 3 (about 10-11)",
+  "speech": "behavior",
+  "sentence": "The class won a prize for good *.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "Hey there",
+    false
+   ],
+   "beeper/word/vosk": [
+    "i",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "The Class 1 applies all of the behavior",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "not too long life all about behavior",
+    true
+   ],
+   "ay/word/whisper": [
+    "This is it",
+    false
+   ],
+   "ay/word/vosk": [
+    "they either",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "The glass run applies all of the behavior",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "not last long life on earth day",
+    false
+   ]
+  }
+ },
+ "programme": {
+  "level": "Level 3 (about 10-11)",
+  "speech": "program",
+  "sentence": "Did you watch that * on television?",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "Pro plan",
+    false
+   ],
+   "beeper/word/vosk": [
+    "program",
+    true
+   ],
+   "beeper/sentence/whisper": [
+    "They do a net program on TV",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "they wrote a letter from",
+    false
+   ],
+   "ay/word/whisper": [
+    "Go then",
+    false
+   ],
+   "ay/word/vosk": [
+    "the older and",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "Did you watch that program on TV?",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "they had la la land on television",
+    false
+   ]
+  }
+ },
+ "realise": {
+  "level": "Level 3 (about 10-11)",
+  "speech": "reeuhlize",
+  "sentence": "I did not * it was so late.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "Realize",
+    true
+   ],
+   "beeper/word/vosk": [
+    "when you know life",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I did not realize it last so late",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "i mean life",
+    false
+   ],
+   "ay/word/whisper": [
+    "Bye Bye",
+    false
+   ],
+   "ay/word/vosk": [
+    "life",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "I did not realize it last so late",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "i did not realize it lasts all right",
+    true
+   ]
+  }
+ },
+ "recognise": {
+  "level": "Level 3 (about 10-11)",
+  "speech": "rekkugnize",
+  "sentence": "I did not * you.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "Where's that knife?",
+    false
+   ],
+   "beeper/word/vosk": [
+    "nice",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I did not recognize you",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "i got nice",
+    false
+   ],
+   "ay/word/whisper": [
+    "Let go of nice",
+    false
+   ],
+   "ay/word/vosk": [
+    "that got nice",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "I did not recognize her",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "i did not recognize",
+    true
+   ]
+  }
+ },
+ "practise": {
+  "level": "Level 3 (about 10-11)",
+  "speech": "praktiss",
+  "sentence": "I * the piano every day.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "Bye!",
+    false
+   ],
+   "beeper/word/vosk": [
+    "",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I practice the final everyday",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "i and all day",
+    false
+   ],
+   "ay/word/whisper": [
+    "Lattice",
+    false
+   ],
+   "ay/word/vosk": [
+    "",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "I practice the final everyday",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "i practise not be handled every day",
+    true
+   ]
+  }
+ },
+ "necessary": {
+  "level": "Level 3 (about 10-11)",
+  "speech": "nessusserry",
+  "sentence": "It is * to wear a helmet.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "That's not the reason",
+    false
+   ],
+   "beeper/word/vosk": [
+    "nasa",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "It is necessary to leave a hell net",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "it is better than that",
+    false
+   ],
+   "ay/word/whisper": [
+    "NASA",
+    false
+   ],
+   "ay/word/vosk": [
+    "nasa",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "It is necessary to leave a helmet",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "it is necessarily to",
+    false
+   ]
+  }
+ },
+ "analyse": {
+  "level": "Level 3 (about 10-11)",
+  "speech": "annalize",
+  "sentence": "Scientists * the results.",
+  "passed": true,
+  "results": {
+   "beeper/word/whisper": [
+    "and then I",
+    false
+   ],
+   "beeper/word/vosk": [
+    "and life",
+    false
+   ],
+   "beeper/sentence/whisper": [
+    "I am this analyze the results",
+    true
+   ],
+   "beeper/sentence/vosk": [
+    "callum life",
+    false
+   ],
+   "ay/word/whisper": [
+    "analyze",
+    true
+   ],
+   "ay/word/vosk": [
+    "life",
+    false
+   ],
+   "ay/sentence/whisper": [
+    "Scientists analyze the results",
+    true
+   ],
+   "ay/sentence/vosk": [
+    "charlotte tastes and life",
+    false
+   ]
+  }
+ },
+ "_totals_of_24": {
+  "beeper/word/whisper": 4,
+  "beeper/word/vosk": 4,
+  "beeper/sentence/whisper": 23,
+  "beeper/sentence/vosk": 7,
+  "ay/word/whisper": 5,
+  "ay/word/vosk": 3,
+  "ay/sentence/whisper": 24,
+  "ay/sentence/vosk": 9
+ }
+}

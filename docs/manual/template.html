@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>OpticVoice User Manual</title>
+<style>
+/* Inter (text) and JetBrains Mono (code), both SIL OFL (fonts/OFL-*.txt), embedded so the PDF
+   does not depend on the build machine. Colours follow Nathan's cover: black, red #e0261b, orange #ff8a1f. */
+@font-face { font-family: "Manual Sans"; font-weight: 400; font-style: normal; src: url(fonts/Inter-Regular.ttf); }
+@font-face { font-family: "Manual Sans"; font-weight: 400; font-style: italic; src: url(fonts/Inter-Italic.ttf); }
+@font-face { font-family: "Manual Sans"; font-weight: 500; font-style: normal; src: url(fonts/Inter-Medium.ttf); }
+@font-face { font-family: "Manual Sans"; font-weight: 600; font-style: normal; src: url(fonts/Inter-SemiBold.ttf); }
+@font-face { font-family: "Manual Sans"; font-weight: 700; font-style: normal; src: url(fonts/Inter-Bold.ttf); }
+@font-face { font-family: "Manual Sans"; font-weight: 700; font-style: italic; src: url(fonts/Inter-BoldItalic.ttf); }
+@font-face { font-family: "Manual Mono"; font-weight: 400; src: url(fonts/JetBrainsMono-Regular.ttf); }
+@font-face { font-family: "Manual Mono"; font-weight: 700; src: url(fonts/JetBrainsMono-Bold.ttf); }
+:root { --red: #e0261b; --orange: #ff8a1f; --ink: #141414; }
+@page { size: 420pt 595.28pt; /* A5, 210 mm tall */ margin: 20mm 14mm 16mm 14mm;
+  @top-right { content: "OpticVoice  \2022  User Manual"; font: italic 7pt "Manual Sans", sans-serif; color: #b3261e; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-left { content: url(img/optica_logo_header.svg); vertical-align: bottom; padding-bottom: 2mm; }
+  @bottom-center { content: counter(page); font: 600 7.5pt "Manual Sans", sans-serif; color: var(--red); }
+}
+@page front { margin: 0; background: #000; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+@page title { margin: 0; background: #fff; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+@page plain { @top-left { content: none; } @top-right { content: none; } }
+html { font: 8.6pt/1.45 "Manual Sans", "Liberation Sans", sans-serif; color: var(--ink); }
+body { margin: 0; }
+h1, h2, h3 { font-family: "Manual Sans", sans-serif; font-weight: 600; letter-spacing: -.005em; }
+h1 { break-before: page; font-size: 15pt; margin: 0 0 5mm; padding: 3mm 4mm 2.6mm; color: #fff; background: #000;
+     border-bottom: 1.8pt solid var(--orange); box-shadow: inset 0 -1.6pt 0 var(--red); }
+h1 .num { display: block; font-size: 7pt; font-weight: 500; letter-spacing: .25em; color: var(--orange); margin-bottom: 1mm; }
+h1 .num::before { content: "CHAPTER "; }
+h2 { font-size: 10.5pt; margin: 5mm 0 2mm; color: var(--red); break-after: avoid; border-bottom: .6pt solid #f2b48a; padding-bottom: .6mm; }
+h3 { font-size: 9pt; margin: 3.5mm 0 1.5mm; color: #b3261e; break-after: avoid; }
+p { margin: 0 0 2.2mm; text-align: justify; hyphens: auto; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 2.5mm; padding-left: 5mm; } li { margin-bottom: 1mm; }
+li::marker { color: var(--red); }
+strong { font-weight: 600; }
+a { color: #b3261e; text-decoration: none; }
+code { font: 7.9pt "Manual Mono", monospace; }
+pre { font: 7.6pt/1.4 "Manual Mono", monospace; background: #fff3ea; border-left: 2.2pt solid var(--red); padding: 2mm 3mm; margin: 0 0 3mm; white-space: pre-wrap; break-inside: avoid; }
+pre code { font: inherit; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 3.5mm; font-size: 7.9pt; break-inside: auto; }
+th, td { border-bottom: .5pt solid #d9c2b4; padding: 1mm 1.5mm; text-align: left; vertical-align: top; }
+th { border-bottom: 1.2pt solid var(--red); font-weight: 600; background: #000; color: #fff; }
+tr { break-inside: avoid; }
+table code { font-size: 7.4pt; }
+figure { margin: 2mm 0 4mm; text-align: center; break-inside: avoid; }
+figure img { width: 78%; border: 1.2pt solid var(--orange); image-rendering: pixelated; break-inside: avoid; }
+figure.pair img { width: 48%; } figure.pair img + img { margin-left: 2%; }
+figcaption { font-style: italic; font-size: 7.5pt; color: #555; margin-top: 1.4mm; }
+.tip { background: #000; color: #fff; padding: 2.2mm 3mm; margin: 0 0 3mm; border-left: 2.2pt solid var(--orange); break-inside: avoid; }
+.tip p { margin: 0; text-align: left; } .tip strong { color: var(--orange); }
+/* front cover: Nathan's artwork, the whole picture on black (1920 x 2773 is a touch taller than A5,
+   so it is fitted to the height and the black page shows as a hairline either side) */
+.front { page: front; width: 100vw; height: 100vh; overflow: hidden; display: flex; justify-content: center; background: #000; }
+.front img { height: 100vh; width: auto; display: block; }
+/* title page: white, matching the OpticOS manual's page 2 */
+.title { page: title; break-before: page; height: 210mm; width: 148mm; position: relative; text-align: center; overflow: hidden; background: #fff; color: #111; }
+.title .logo { position: absolute; top: 22mm; left: 0; right: 0; } .title .logo img { width: 92mm; }
+.title .t1 { position: absolute; top: 76mm; left: 0; right: 0; font: 600 28pt "Manual Sans", sans-serif; letter-spacing: -.01em; }
+.title .t2 { position: absolute; top: 90mm; left: 0; right: 0; font: 400 13pt "Manual Sans", sans-serif; }
+.title .shot { position: absolute; top: 104mm; left: 0; right: 0; } .title .shot img { width: 92mm; border: 1.5pt solid #111; image-rendering: pixelated; }
+.title .t3 { position: absolute; bottom: 22mm; left: 0; right: 0; font: 500 10pt "Manual Sans", sans-serif; }
+.title .t4 { position: absolute; bottom: 15mm; left: 0; right: 0; font: 7.5pt "Manual Sans", sans-serif; color: #444; }
+.toc { page: plain; break-before: page; }
+.toc h1 { break-before: avoid; }
+.toc ol { list-style: none; padding: 0; margin: 6mm 4mm; font-size: 9.8pt; }
+.toc li { margin: 0 0 2.4mm; border-bottom: .5pt dotted #e0a070; }
+.toc a { color: var(--ink); text-decoration: none; display: flex; justify-content: space-between; }
+.toc a span { font-weight: 600; width: 8mm; display: inline-block; color: var(--red); }
+.toc a b { margin-left: auto; }
+.toc a em { font-style: normal; flex: 1; text-align: left; }
+.colophon { margin-top: 10mm; font-size: 7.5pt; color: #444; text-align: center; }
+</style></head><body>
+<section class="front"><img src="cover.jpg" alt="OpticVoice: OpticBASIC or ZX BASIC, 48k or 128k Sinclair ZX Spectrum. Optica Technology Design."></section>
+<section class="title">
+  <div class="logo"><img src="img/optica_logo.png" alt="Optica Technology Design"></div>
+  <div class="t1">OpticVoice</div>
+  <div class="t2">User Manual</div>
+  <div class="shot"><img src="../../shots/spell128_right.png" alt="Spelling Bee on a 128K Spectrum"></div>
+  <div class="t3">Speech for the 48K and 128K ZX Spectrum</div>
+  <div class="t4">Manual edition 1, December 2026 &nbsp;&bull;&nbsp; &copy; 2026 Optica Technology Design &nbsp;&bull;&nbsp; Made in England</div>
+</section>
+<section class="toc"><h1>Contents</h1><ol>{{TOC}}</ol>
+<p class="colophon">OpticVoice, OpticOS and OpticBASIC &copy; 2026 Optica Technology Design. ZX Spectrum is a trademark of its owners; OpticVoice is not connected with Sinclair Research or Amstrad. Screenshots are from the Fuse emulator.</p></section>
+{{BODY}}
+</body></html>

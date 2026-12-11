@@ -1,0 +1,34 @@
+{
+ "hyps": {
+  "v11_48k/hello/vosk": "hello i'm larry",
+  "v11_48k/hello/whisper": " Hello Nathan, are you ready?",
+  "v11_48k/colour/vosk": "not all of them a flat a lovely",
+  "v11_48k/colour/whisper": " The color and the scent with leather lovely",
+  "new_48k/hello/vosk": "hello nathan ready",
+  "new_48k/hello/whisper": " Hello Nathan, are you ready?",
+  "new_48k/colour/vosk": "i'm not really",
+  "new_48k/colour/whisper": " The color and the scent with leather lovely"
+ },
+ "totals": {
+  "v11_48k/vosk": {
+   "words": 13,
+   "correct": 2,
+   "wer": 0.846
+  },
+  "v11_48k/whisper": {
+   "words": 13,
+   "correct": 8,
+   "wer": 0.385
+  },
+  "new_48k/vosk": {
+   "words": 13,
+   "correct": 3,
+   "wer": 0.769
+  },
+  "new_48k/whisper": {
+   "words": 13,
+   "correct": 8,
+   "wer": 0.385
+  }
+ }
+}

@@ -51,17 +51,27 @@ def tape(m128):
         ''.join('; bank%d CODE 49152,%d' % (bk, len(im)) for bk, im in banks)))
     print('wrote %s.tap (%d bytes) and %s.tzx (%d bytes)' % (name, len(tap), name, len(tzx)))
 def tape_ext():
-    """say128.tap/.tzx for OpticOS 128 (the SAY extension ROM): the program and banks 4, 6, 1, 3"""
-    _, _, _, banks = gen.generate(True)
+    """say128.tap/.tzx: auto-running program plus engine (bank 4) and AY data (6, 1, 3)."""
+    banks = gen.generate_engine()
     prog = [l.rstrip() for l in open(os.path.join(HERE, 'say128.bas')) if l.strip()]
     b = Basic(); s = b.s
     b.line('NEW'); b.enter([l.strip() for l in prog])
     blocks = record(b, 'SAVE "say128" AUTO start', 'say128', 0)
+    # the 48K beeper engine (unchanged v1.1 code at 45056), before the banks: a 48K
+    # loads program + ovcode and stops; the 128K loader steps over it with VERIFY
+    gen.generate(False)
+    code = open(os.path.join(HERE, 'build', 'speech.bin'), 'rb').read()
+    b.line('CLEAR %d' % (gen.ORG - 1)); s.load(gen.ORG, code)
+    blocks += record(b, 'SAVE "ovcode" CODE %d,%d' % (gen.ORG, len(code)), 'ovcode', 3)
+    assert blocks[3][1:-1] == code
     for bank, img in banks:
         s.load(0xC000, bytes(img)); blocks += record(b, 'SAVE "bank%d" CODE 49152,%d' % (bank, len(img)), 'bank%d' % bank, 3)
     tap = b''.join(struct.pack('<H', len(x)) + x for x in blocks)
     open(os.path.join(HERE, 'say128.tap'), 'wb').write(tap)
     open(os.path.join(HERE, 'say128.tzx'), 'wb').write(b'ZXTape!\x1a\x01\x14' + b''.join(b'\x10' + struct.pack('<HH', 1000, len(x)) + x for x in blocks))
-    print('wrote say128.tap/.tzx: program %d bytes + banks %s' % (len(blocks[1]) - 2, ', '.join(str(b) for b, _ in banks)))
-    gen.generate(True, True)
-tape(False); tape(True); tape_ext()
+    print('wrote say128.tap/.tzx (%d bytes): program %d + ovcode %d + banks %s' % (len(tap), len(blocks[1]) - 2, len(code), ', '.join(str(b) for b, _ in banks)))
+    # extension ROM is built by OpticOS now
+if len(sys.argv) > 1 and sys.argv[1] == 'say128':
+    tape_ext()      # only the combined 48K+128K tape
+else:
+    tape(False); tape(True); tape_ext()

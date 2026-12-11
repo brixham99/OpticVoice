@@ -1,5 +1,6 @@
 M128    equ 0
-AYPAD   equ 115
+ENGINE4 equ 0
+AYPAD   equ 128
 ; =====================================================================
 ; OpticOS Speech - phase 2: a software text-to-speech synthesiser for the
 ; 48K Spectrum running OpticOS. Text -> NRL letter-to-sound rules ->
@@ -68,6 +69,9 @@ sl_go:  pop hl
         pop bc
         ret
 speak:
+ IF ENGINE4
+        jp play_ay
+ ENDIF
  IF M128
         ld a,(DEVICE)
         or a
@@ -393,7 +397,11 @@ alook:
         and $F8
         or c
         ld bc,$7FFD
+ IF ENGINE4
+        ld (dpage),a            ; fetch_a / copy_period page; do not unmap the engine
+ ELSE
         out (c),a
+ ENDIF
 al_pg:  pop bc                  ; (label: the rig's test emulates paging here)
         ex de,hl
         ret
@@ -456,10 +464,64 @@ poffs:  db 0,4,256-4,256-7      ; pitch levels: mid, low, high, top
 
  IF M128
 ; ---------------------------------------------------------------------
+ IF ENGINE4
+; Period fetch: the engine lives in bank 4, so each AY period is copied
+; into perbuf (in bank 2) before the timed loop runs.
+perbuf  equ textbuf              ; 128 bytes; convert has finished before play
+farcode equ WS+128               ; fetch_a / copy_period run from bank 2
+fetch_w equ farcode
+copy_w  equ farcode+(copy_period-fetch_a)
+fetch_a:
+        push bc
+        push de
+        ld a,(dpage)
+        ld bc,$7FFD
+        out (c),a
+        ld hl,(dptr)
+        ld a,(hl)
+        inc hl
+        ld (dptr),hl
+        ld e,a
+        ld a,(BANKM)
+        out (c),a
+        ld a,e
+        pop de
+        pop bc
+        ret
+copy_period:
+        push af
+        push bc
+        push de
+        ld a,(dpage)
+        ld bc,$7FFD
+        out (c),a
+        ld hl,(dptr)
+        ld de,perbuf
+        ld bc,128
+        ldir
+        ld (dptr),hl
+        ld a,(BANKM)
+        ld bc,$7FFD
+        out (c),a
+        pop de
+        pop bc
+        pop af
+        ret
+fa_end:
+ ENDIF
+
 ; play_ay: HL = allophone codes, $FF ends. AY-3-8912 sample playback: tone and
 ; noise off, each sample byte indexes aytab (3 pages: volumes A, B, C), one
 ; sample every 259 T (13,513 Hz); a voiced period is 128 samples (+ pitch).
 play_ay: di
+ IF ENGINE4
+        push hl
+        ld hl,fetch_a
+        ld de,farcode
+        ld bc,fa_end-fetch_a
+        ldir
+        pop hl
+ ENDIF
         ld (qptr),hl
         xor a
         ld (STOPPED),a
@@ -507,7 +569,43 @@ a_p2:   ld (vdat),a
         ld a,c
         ld hl,dira
         call alook
-af_next: ld a,(hl)
+ IF ENGINE4
+        ld (dptr),hl
+ ENDIF
+af_next:
+ IF ENGINE4
+        call fetch_w
+        or a
+        jp z,a_next
+        jp p,af_dac
+        bit 6,a
+        jp z,af_sil
+        ; 11xxxxxx: noise frame. Next byte is control (bit 7 = voiced, 0-4 = period).
+        ld c,a
+        call fetch_w
+        ld (nctl),a
+        call noise_on
+        ld a,c
+        and $3F
+        ld c,a
+        jp af_got
+af_dac: call noise_off
+        ld (nctl),a
+        ld c,a
+af_got: call copy_w
+        ld ix,perbuf
+        ld hl,perbuf
+        ld a,(nctl)
+        ld d,0
+        and $C0
+        ld a,128
+        jp z,af_unv
+        ld a,(vpad)
+        ld d,a
+        ld a,(vdat)
+        jp af_unv
+ ELSE
+        ld a,(hl)
         inc hl
         or a
         jp z,a_next
@@ -522,6 +620,7 @@ af_next: ld a,(hl)
         ld a,(vpad)
         ld d,a
         ld a,(vdat)
+ ENDIF
 af_unv: ld (fdat),a
         ld a,d
         ld (fpad),a
@@ -610,12 +709,23 @@ af_np:  ld a,(frep)
         push ix
         pop hl
         jp af_rep
-af_done: ld de,128
+af_done:
+ IF ENGINE4
+        jp af_next
+ ELSE
+        ld de,128
         add ix,de
         push ix
         pop hl
         jp af_next
-af_sil: and $7F
+ ENDIF
+af_sil:
+ IF ENGINE4
+        call noise_off
+        and $3F
+ ELSE
+        and $7F
+ ENDIF
         ld c,a
 as_frm: ld de,1381              ; one period of silence, as the beeper player
 as_lp:  dec de
@@ -634,9 +744,51 @@ as_w:   ld a,$7F
         ld hl,FLAGS
         res 5,(hl)
 a_end:  call ay_off
+ IF ENGINE4
+        call noise_off
+ ENDIF
         call unpage
         ei
         ret
+ IF ENGINE4
+; AY mixer: $3F = tone and noise off (3-channel volume DAC). $07 = tone off,
+; noise on all three channels, so the DAC waveform amplitude-modulates the hiss.
+noise_on:
+        push af
+        and $1F
+        ld e,a
+        ld d,$07
+        call n_apply
+        pop af
+        ret
+noise_off:
+        push af
+        ld a,(nstate)
+        or a
+        jp z,n_pop
+        ld e,0
+        ld d,$3F
+        call n_apply
+n_pop:  pop af
+        ret
+n_apply: push bc
+        ld a,d
+        ld (nstate),a
+        ld bc,$FFFD
+        ld a,7
+        out (c),a
+        ld b,$BF
+        ld a,d
+        out (c),a
+        ld b,$FF
+        ld a,6
+        out (c),a
+        ld b,$BF
+        ld a,e
+        out (c),a
+        pop bc
+        ret
+ ENDIF
 ; ay_on: mixer all off (each channel = its volume), fade up to the zero level
 ay_on:  ld bc,$FFFD
         ld a,7
@@ -644,6 +796,10 @@ ay_on:  ld bc,$FFFD
         ld b,$BF
         ld a,$3F
         out (c),a
+ IF ENGINE4
+        xor a
+        ld (nstate),a
+ ENDIF
         ld e,0
 ao_lp:  call aywr
         ld a,e
@@ -677,6 +833,7 @@ aw_lp:  ld b,$FF
 aw_d:   dec a
         jp nz,aw_d
         ret
+
  ENDIF
 
 ; ---------------------------------------------------------------------
